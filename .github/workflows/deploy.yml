@@ -1,0 +1,64 @@
+# Deploys the site to GitHub Pages: https://ten-dao.github.io/yerba-madre/
+# Push to main (including saves from Pages CMS): build and check, then publish.
+# Pull request: build and check only.
+# A failed check stops the deploy; the live site keeps its last good version.
+# One-time setup: repo Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check the pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, so the provenance check sees every commit message
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Provenance check (banned terms in files and commit messages)
+        run: npm run provenance
+      - name: Build the pages from the content files and assemble the public site
+        run: scripts/assemble.sh
+      - name: Broken links
+        run: npm run check:links
+      - run: npx playwright install --with-deps chromium
+      - name: Accessibility (axe, WCAG 2.2 AA) and script errors on every page
+        run: npm run check:site
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site/
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
