@@ -1,0 +1,3 @@
+# Keep this application page out of search results; reach it by link only.
+/*
+  X-Robots-Tag: noindex, nofollow

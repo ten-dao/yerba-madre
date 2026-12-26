@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten Dao for Yerba Madre</title>
+<meta name="description" content="Growth numbers you can trust. I take over a loosely run Shopify store and tool stack and make it governed. This page runs five of those checks on an invented store.">
+<meta name="theme-color" content="#FFDD00">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ten Dao">
+<meta name="twitter:card" content="summary">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--text:#fff;--accent:#fff;--ease:cubic-bezier(.215,.61,.355,1)}
+*{box-sizing:border-box}
+html{background:#FFDD00}
+body{margin:0;font-family:var(--font-ui);font-weight:var(--fw-ui);color:var(--text);background:transparent;-webkit-font-smoothing:antialiased}
+#world,#front{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+#perf{position:fixed;left:8px;top:48px;z-index:9;font:11px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.6);color:#fff;padding:6px 8px;border-radius:6px;white-space:pre}
+main{position:relative;z-index:1}
+.pin{position:relative}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.pad{padding:clamp(20px,4vw,56px);padding-right:clamp(90px,12vw,180px)}
+/* headline blur-rise (blur 14px, 0.18em lower, transparent; easeOutCubic) */
+.rise{opacity:0;filter:blur(var(--m-blur));transform:translateY(.18em);transition:opacity var(--m-appear) var(--ease),filter var(--m-appear) var(--ease),transform var(--m-appear) var(--ease)}
+.rise.in{opacity:1;filter:blur(0);transform:none}
+.d1{transition-delay:var(--m-gap)}.d2{transition-delay:calc(var(--m-gap) * 2)}
+.h-xl{font:var(--fw-display) var(--fs-stageHeadings)/var(--lh-stageHeadings) var(--font-display);margin:0;letter-spacing:-.01em}
+.h-l{font:var(--fw-display) var(--fs-projectTitles)/var(--lh-projectTitles) var(--font-display);margin:0}
+.lede{font-size:var(--fs-bodyText);line-height:var(--lh-bodyText);max-width:38ch;opacity:.88;margin:18px 0 0}
+.hand{font:400 var(--fs-handwrittenLinks) var(--font-hand);color:var(--accent);text-decoration:none}
+/* HUD */
+.hud{position:fixed;z-index:5;pointer-events:none;inset:0}
+.hud>*{pointer-events:auto;position:absolute}
+.mark{left:clamp(16px,3vw,40px);top:clamp(14px,2.4vw,28px);font:var(--fw-strong) var(--ls-logo) var(--font-ui);letter-spacing:-.01em}
+.mark i{font:400 var(--ls-logoSecondPart) var(--font-script);font-style:normal;margin-left:2px}
+.sound{right:clamp(16px,3vw,40px);top:clamp(12px,2.2vw,26px);font:var(--fw-ui) var(--ls-soundButton) var(--font-ui);letter-spacing:.04em;color:var(--text);background:rgba(255,255,255,.08);border:1px solid color-mix(in srgb,var(--text) 35%,transparent);border-radius:99px;padding:8px 14px;cursor:pointer}
+.menu{right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);display:grid;gap:8px;text-align:right}
+.menu button{all:unset;cursor:pointer;font:var(--fw-ui) var(--ls-stageMenu) var(--font-ui);letter-spacing:.08em;opacity:.85;transition:opacity .4s}
+.menu button:hover,.menu button:focus-visible{opacity:.8;outline:none}
+.menu button.on{opacity:1;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.menu button .n{display:inline-block;width:2.2em}
+.menu button.seen:not(.on) .n::after{content:'·';margin-left:2px}
+.progress{right:clamp(16px,3vw,40px);bottom:clamp(14px,2.4vw,28px);font:var(--fw-ui) var(--ls-progress) var(--font-ui);letter-spacing:.08em;opacity:.85}
+.profileBtn{all:unset;pointer-events:auto;cursor:pointer;font:var(--fw-ui) var(--ls-journeyButton) var(--font-ui);letter-spacing:.08em;opacity:.85;position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(14px,2.4vw,28px)}
+.profile{left:clamp(16px,3vw,40px);bottom:56px;width:min(340px,80vw);max-height:60vh;overflow:auto;background:rgb(var(--jp-bg) / .82);backdrop-filter:blur(10px);color:var(--jp-text);border-radius:12px;padding:14px 16px;font-size:var(--ls-journeyPanel);display:none}
+.profile.open{display:block}
+.profile h3{margin:0 0 6px;font:var(--fw-strong) calc(var(--ls-journeyPanel) * 13 / 12) var(--font-ui)}
+.profile ol{list-style:none;margin:8px 0;padding:0;display:grid;gap:5px;font-family:ui-monospace,Menlo,monospace;font-size:calc(var(--ls-journeyPanel) * 11.5 / 12)}
+.profile small{opacity:.6;display:block}
+.profile .blk{border-top:1px solid color-mix(in srgb,var(--jp-text) 18%,transparent);padding:8px 0}
+.profile h4{margin:0 0 4px;font:var(--fw-strong) calc(var(--ls-journeyPanel) * 10.5 / 12) var(--font-ui);letter-spacing:.08em;opacity:.7}
+.profile .blk.on h4{opacity:1}
+.profile .blk p{margin:0}
+.profile dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-family:ui-monospace,Menlo,monospace;font-size:calc(var(--ls-journeyPanel) * 11 / 12)}
+.profile dd{margin:0;overflow-wrap:anywhere}
+.profile a,.live a{color:inherit}
+.live{font:400 var(--ls-readouts)/1.6 ui-monospace,Menlo,monospace;letter-spacing:.04em;opacity:.85;border-top:1px solid color-mix(in srgb,var(--text) 30%,transparent);padding-top:10px;margin:22px 0 0;max-width:46ch}
+.profile button{font:var(--fw-ui) calc(var(--ls-journeyPanel) * 11 / 12) var(--font-ui);background:none;border:1px solid color-mix(in srgb,var(--jp-text) 30%,transparent);color:var(--jp-text);border-radius:6px;padding:4px 8px;cursor:pointer}
+/* stage 01 */
+.readouts{position:absolute;right:clamp(90px,12vw,180px);bottom:clamp(20px,4vw,56px);font:400 var(--ls-readouts)/1.7 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-align:right;opacity:.85}
+.s01 .copy{position:absolute;left:0;bottom:0;top:0;display:flex;flex-direction:column;justify-content:center}
+.line2{opacity:calc(var(--l2,0));transform:translateY(calc((1 - var(--l2,0)) * .3em));filter:blur(calc((1 - var(--l2,0)) * 14px))}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:var(--fw-ui) var(--ls-scrollHint) var(--font-ui);letter-spacing:.1em;opacity:calc(.9 - var(--p,0) * 2)}
+/* stage 02 words */
+.words{max-width:22ch;font:var(--fw-display) var(--fs-paragraph)/var(--lh-paragraph) var(--font-display);margin:0}
+.words span{opacity:.16;transition:opacity var(--m-word) linear}
+.s02a .sticky{display:flex;align-items:center}
+.eyebrow{font:var(--fw-ui) var(--ls-eyebrows) var(--font-ui);letter-spacing:.1em;opacity:.85;margin-bottom:18px}
+/* reel */
+.reel .sticky{display:flex;align-items:center}
+.counter{position:absolute;left:clamp(20px,4vw,56px);top:clamp(70px,9vw,110px);font:var(--fw-ui) var(--ls-reelCounter) var(--font-ui);letter-spacing:.1em;opacity:.9}
+.card{position:absolute;left:clamp(20px,4vw,56px);right:clamp(90px,12vw,180px);top:50%;transform:translateY(-40%);opacity:0;filter:blur(var(--m-blur));transition:opacity var(--m-card) var(--ease),filter var(--m-card) var(--ease),transform var(--m-card) var(--ease);pointer-events:none}
+.card.on{opacity:1;filter:blur(0);transform:translateY(-50%);pointer-events:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chips span{font:var(--fw-ui) var(--ls-chips) var(--font-ui);letter-spacing:.08em;border:1px solid color-mix(in srgb,var(--text) 40%,transparent);border-radius:99px;padding:5px 10px}
+.metrics{display:flex;gap:clamp(18px,4vw,48px);margin:22px 0 18px;flex-wrap:wrap}
+.metrics b{display:block;font:var(--fw-display) var(--fs-metricNumbers)/var(--lh-metricNumbers) var(--font-display)}
+.metrics small{font-size:max(12px,var(--ls-metricLabels));letter-spacing:.06em;opacity:.9}
+.reel .hand{text-decoration:none;cursor:pointer}
+
+
+
+/* stage 01 awareness: which channel brought each order (prototype) */
+.aww{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(72px,10vh,112px) clamp(90px,12vw,180px) 64px clamp(20px,4vw,56px);pointer-events:none}
+.aw{pointer-events:auto;background:#FFF8DB;color:#125740;border-radius:16px;padding:clamp(16px,2vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px 28px;max-width:1080px;width:100%}
+.aw .eyebrow{grid-column:1 / -1;margin:0}
+.aw h2{grid-column:1 / -1;font:var(--fw-display) clamp(28px,3.2vw,48px)/1.08 var(--font-display);margin:0}
+.aw .rules{margin:0}
+.aw .idn-answer{margin:10px 0 0;font-size:clamp(18px,1.7vw,24px)}
+.aw table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden}
+.aw th{text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid color-mix(in srgb,#125740 25%,transparent)}
+.aw td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,#125740 12%,transparent);vertical-align:top}
+.aw tr:last-child td{border-bottom:0}
+.aw td.m{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.aw mark{background:color-mix(in srgb,#FFDD00 70%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.aw td.ch{font-weight:500;width:34%}
+.aw td.ch:empty::before{content:'?';opacity:.85}
+.aw .why{display:block;font-size:12px;font-weight:400;color:#872634}
+.aw-totals{grid-column:1 / -1;margin:0;font:400 12px/1.6 ui-monospace,Menlo,monospace;border-top:1px solid color-mix(in srgb,#125740 25%,transparent);padding-top:10px;min-height:3.2em}
+.aw-totals b{font-weight:500}
+@media (max-width:700px){
+ .aww{padding:60px 50px 64px 12px;align-items:flex-start}
+ .aw{grid-template-columns:1fr;gap:8px;padding:12px}
+ .aw h2{font-size:22px}.aw .rules small,.aw .hide{display:none}.aw .rules button{font-size:13px;min-height:32px}
+ .aw table{font-size:12px}.aw td,.aw th{padding:5px 6px}.aw td.m{font-size:11px}
+ .aw .idn-answer{font-size:16px;margin-top:4px}
+ .aw-totals{font-size:10.5px;min-height:0}
+ .s01 .readouts{opacity:calc(.85 - var(--l2,0))}
+ .aw td.ch{width:auto}
+}
+
+/* stage 05 retention: who can be messaged (prototype) */
+.ret .sticky{display:flex;align-items:center;padding:clamp(72px,10vh,112px) clamp(90px,12vw,180px) 64px clamp(20px,4vw,56px)}
+.ret .aw{position:relative;z-index:1}
+.ret .cta{grid-column:1 / -1;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;font-size:18px}
+.ret .cta a{color:#872634;font:500 1em var(--font-ui);text-decoration:underline;text-underline-offset:3px}
+.aw td.res{font-weight:500}
+@media (max-width:700px){.ret .sticky{padding:60px 50px 64px 12px;align-items:flex-start}.ret .cta{font-size:16px}}
+/* stage 02 capture: which orders count (prototype) */
+#s02a{--text:#125740;--accent:#872634;color:#125740}
+.cap .sticky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto;gap:clamp(16px,3vw,48px);align-items:center;padding-top:clamp(72px,10vh,112px);padding-bottom:64px}
+.cap .h-l{font-size:clamp(32px,4vw,60px)}
+.cap .lede{max-width:40ch}
+.ord{background:#fff;border-radius:12px;padding:6px 14px;font-size:13px}
+.ord table{width:100%;border-collapse:collapse}
+.ord th{text-align:left;font-weight:500;padding:8px 6px;border-bottom:1px solid color-mix(in srgb,#125740 25%,transparent)}
+.ord td{padding:9px 6px;border-bottom:1px solid color-mix(in srgb,#125740 12%,transparent);vertical-align:top}
+.ord tr:last-child td{border-bottom:0}
+.ord td.m{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:nowrap}
+@media (min-width:701px){.ord wbr{display:none}}
+.ord td.r{text-align:right;white-space:nowrap}
+.ord mark{background:color-mix(in srgb,#FFDD00 70%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.ord .why{display:inline-block;width:100%;text-decoration:none;font-size:12px;font-weight:500;color:#872634;margin-top:2px}
+.ord tr.out td{text-decoration:line-through;text-decoration-color:color-mix(in srgb,#125740 60%,transparent)}
+
+.ord tr.keep td:first-child{box-shadow:inset 3px 0 0 #125740}
+.ord caption{caption-side:bottom;text-align:left;font-size:12px;padding:8px 6px 4px}
+.cap-totals{grid-column:1 / -1;margin:0;font:400 12px/1.6 ui-monospace,Menlo,monospace;border-top:1px solid color-mix(in srgb,var(--text) 25%,transparent);padding-top:10px;min-height:3.2em}
+.cap-totals b{font-weight:500}
+.cap-totals{background:#FFF8DB;position:relative;z-index:1}
+@media (max-width:700px){
+ .cap .sticky{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;align-items:start;gap:10px;padding-top:64px;padding-bottom:70px}
+ .cap .lede,.cap .rules small,.ord .hide{display:none}
+ .cap .h-l{font-size:24px}
+ .cap .rules button{font-size:13px}
+ .ord{padding:2px 10px;font-size:12px}.ord td,.ord th{padding:5px 4px}.ord td.m{font-size:11px;white-space:normal}.ord caption{display:none}.ord .why{font-size:11px}
+ .cap-totals{font-size:10.5px;min-height:0;padding-top:6px}
+}
+/* reel: readable on the stack map */
+@media (min-width:701px){.reel .card{right:auto;max-width:min(48vw,640px)}.reel .card .h-l{font-size:clamp(40px,4.6vw,76px)}}
+.reel .hand{font:500 18px var(--font-ui);color:#872634;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.reel .card{background:#FFF8DB;border-radius:12px;padding:12px 14px!important}}
+/* stage 03 identity resolution (prototype) */
+#s03{--text:#125740;--accent:#872634;color:#125740}
+#s04{--text:#FFF8DB;--accent:#FFDD00;color:#FFF8DB;background:#125740}
+.idn .sticky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:1fr auto;gap:clamp(16px,3vw,48px);align-items:center;padding-top:clamp(72px,10vh,112px);padding-bottom:64px}
+.idn .h-l{font-size:clamp(32px,4vw,60px)}
+.idn .lede{max-width:40ch}
+.rules{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:6px;max-width:44ch}
+.rules button{all:unset;cursor:pointer;display:grid;grid-template-columns:1.6em 1fr;gap:2px 8px;width:100%;padding:8px 10px;border-radius:8px;font-size:var(--fs-bodyText);line-height:1.35;transition:background .3s}
+.rules button:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.rules button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rules .n{opacity:.85}
+.rules small{grid-column:2;font:400 12px/1.4 ui-monospace,Menlo,monospace;opacity:.85}
+.rules li.on .n{opacity:1;color:var(--accent)}
+.rules li.on small{opacity:.9}
+.idn-answer{font:var(--fw-display) clamp(20px,2vw,28px)/1.25 var(--font-display);margin:18px 0 0;max-width:30ch;min-height:1.25em}
+.recs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+.rec{border-radius:12px;padding:12px 14px;background:#FFF8DB;font-size:13px;line-height:1.5;transition:opacity .5s var(--ease),background .5s var(--ease)}
+.rec.k1{grid-column:1 / -1}
+.rec h3{margin:0 0 6px;font:var(--fw-strong,500) 13px/1.3 var(--font-ui)}
+.rec h3 span{font-weight:400;opacity:.85}
+.rec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1px 10px}
+.rec dt{opacity:.85}.rec dd{margin:0;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.rec mark{background:color-mix(in srgb,#FFDD00 70%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.rec .norm{display:none;opacity:.85}
+.rec .why{margin:6px 0 0;font-size:12px;min-height:0}
+.rec.key{background:color-mix(in srgb,#125740 12%,#fff)}
+.rec.gone{background:#fff;outline:1px solid color-mix(in srgb,var(--text) 30%,transparent);outline-offset:-1px}
+.rec.gone h3::before{content:'Merged · ';font-weight:500;color:var(--accent)}
+.rec.apart{outline:1px dashed color-mix(in srgb,var(--text) 45%,transparent);outline-offset:-1px}
+.idn[data-step="2"] .rec .n2,.idn[data-step="3"] .rec .n2,.idn[data-step="4"] .rec .n2{display:inline}
+.idn[data-step="3"] .rec .n3,.idn[data-step="4"] .rec .n3{display:inline}
+.idn-totals{grid-column:1 / -1;margin:0;font:400 12px/1.6 ui-monospace,Menlo,monospace;opacity:.85;border-top:1px solid color-mix(in srgb,var(--text) 25%,transparent);padding-top:10px;min-height:3.2em}
+.idn-totals b{font-weight:500}
+.idn .live{display:none}
+.idn .more{font-size:13px;margin:12px 0 0}
+.idn .more a{color:inherit}
+@media (max-width:700px){
+ .idn .sticky{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;align-items:start;gap:10px;padding-top:64px;padding-bottom:70px}
+ .idn .lede,.rules small,.rec .opt,.rec dt{display:none}
+ .idn .h-l{font-size:26px}
+ .rules{margin-top:8px;gap:0}.rules button{padding:3px 6px;font-size:13px;min-height:32px;align-items:center;box-sizing:border-box}
+ .recs{grid-template-columns:1fr;gap:6px}
+ .rec{padding:7px 10px;font-size:11px;line-height:1.4}.rec h3{font-size:12px;margin:0 0 2px}.rec dl{grid-template-columns:1fr}.rec dd{font-size:11px}
+ .rec .why{margin-top:2px;font-size:11px}
+ .idn-answer{font-size:16px;margin-top:6px}
+ .idn-totals{font-size:10.5px;min-height:0;padding-top:6px}
+ .idn .more{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rec,.rules button{transition:none}}
+#s01 .lede,#s05 .lede{font-size:max(18px,var(--fs-bodyText))}
+
+/* stage 04 insight: October net revenue (prototype) */
+.ins .sticky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr auto;gap:clamp(16px,3vw,48px);align-items:center;padding-top:clamp(72px,10vh,112px);padding-bottom:64px}
+.ins .h-l{font-size:clamp(32px,3.8vw,56px)}
+.ins .lede{max-width:40ch}
+.ins .live{display:none}
+.fixes{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:6px;max-width:46ch}
+.fixes button{all:unset;cursor:pointer;display:grid;grid-template-columns:1.6em 1fr;gap:2px 8px;width:100%;padding:8px 10px;border-radius:8px;font-size:var(--fs-bodyText);line-height:1.4}
+.fixes button:hover{background:color-mix(in srgb,var(--text) 8%,transparent)}
+.fixes button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fixes .n{opacity:.85}.fixes li.on .n{opacity:1;color:var(--accent)}
+.fixes small{grid-column:2;font:400 12px/1.4 ui-monospace,Menlo,monospace;opacity:.85}
+.fixes .say{grid-column:2;display:none;font-size:15px;opacity:.92;margin-top:2px}
+.fixes li.cur .say{display:block}
+.fig{display:grid;gap:10px}
+.fig .lbl{font-size:14px;opacity:.9}
+.nums{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.nums .was{font:400 clamp(18px,1.8vw,24px)/1 var(--font-display);opacity:.85;text-decoration:line-through;text-decoration-thickness:1px}
+.nums .now{font:var(--fw-display) clamp(40px,5vw,72px)/1 var(--font-display);color:var(--accent)}
+.nums .chg{font-size:14px}
+.fig svg{width:100%;height:auto;overflow:visible}
+.fig .axis{font-size:13px;opacity:.85}
+.ins-end{grid-column:1 / -1;margin:0;font-size:14px;line-height:1.6;border-top:1px solid color-mix(in srgb,var(--text) 30%,transparent);padding-top:10px;min-height:3.2em}
+@media (max-width:700px){
+ .ins .sticky{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;align-items:start;gap:10px;padding-top:64px;padding-bottom:70px}
+ .ins .lede,.fixes small{display:none}
+ .ins .h-l{font-size:26px}
+ .fixes{margin-top:8px;gap:0}.fixes button{padding:3px 6px;font-size:14px;min-height:32px;align-items:center;box-sizing:border-box}.fixes .say{font-size:13px}
+ .nums .now{font-size:36px}
+ .ins-end{font-size:12px}
+}
+/* later stages (not in this prototype yet) */
+.stub{min-height:130vh;display:flex;align-items:center}
+.note{display:inline-block;margin-top:22px;font:var(--fw-ui) 11px var(--font-ui);letter-spacing:.08em;opacity:.6;border-top:1px solid color-mix(in srgb,var(--text) 30%,transparent);padding-top:10px}
+.s05 .h-xl{font-size:var(--fs-comeBackHeading)}
+#s01 h1.h-xl{font-size:var(--fs-openingHeadline)} /* one size down, the project-title size, so a longer headline stays clear of your node */
+@media (max-width:700px){
+ .menu{top:auto;bottom:52px;transform:none}
+ .menu button .t{display:none}
+ .pad{padding-right:56px}
+ .readouts{right:auto;left:20px;top:64px;bottom:auto;text-align:left}
+ .card{right:56px}
+}
+</style>
+<style id="site-style">/* Generated from site/content/style.json by `npm run build`. Edit sizes and colours there (or in Pages CMS), not here. */
+:root{--fs-openingHeadline:clamp(44px,7vw,104px);--fs-secondLine:clamp(22px,2.6vw,36px);--fs-stageHeadings:clamp(56px,11vw,168px);--fs-comeBackHeading:clamp(64px,13vw,200px);--fs-paragraph:clamp(30px,4.4vw,64px);--fs-projectTitles:clamp(44px,7vw,104px);--fs-metricNumbers:clamp(30px,3.6vw,52px);--fs-bodyText:clamp(15px,1.4vw,19px);--fs-handwrittenLinks:clamp(22px,2.2vw,30px);--ls-logo:18px;--ls-logoSecondPart:20px;--ls-soundButton:12px;--ls-stageMenu:11px;--ls-progress:11px;--ls-journeyButton:11px;--ls-readouts:11px;--ls-scrollHint:11px;--ls-eyebrows:12px;--ls-reelCounter:12px;--ls-chips:11px;--ls-metricLabels:11px;--ls-networkLabels:11px;--ls-journeyPanel:12px;--jp-bg:18 87 64;--jp-text:#FFF8DB;--m-appear:1.1s;--m-gap:0.12s;--m-word:0.25s;--m-card:0.7s;--m-blur:14px;--ease:cubic-bezier(.215,.61,.355,1);--font-display:'Gilda Display',serif;--font-ui:Archivo,system-ui,sans-serif;--font-hand:'Annie Use Your Telescope',cursive;--font-script:'Story Script',cursive;--fw-display:400;--fw-ui:400;--fw-strong:500;--lh-stageHeadings:0.9;--lh-projectTitles:0.92;--lh-paragraph:1.08;--lh-secondLine:1.15;--lh-metricNumbers:1;--lh-bodyText:1.5}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="front" aria-hidden="true"></canvas>
+<div id="perf" hidden></div>
+
+<div class="hud">
+  <div class="mark"><!--c:brand.first-->Ten<!--/c--><i><!--c:brand.second-->Dao<!--/c--></i></div>
+  <button class="sound" id="sound" aria-pressed="false"><!--c:interface.soundOff-->Sound off · tap to turn on<!--/c--></button>
+  <nav class="menu" id="menu" aria-label="Stages">
+    <button data-go="s01"><span class="n">01</span><span class="t"><!--c:stages.0.name-->AWARENESS<!--/c--></span></button>
+    <button data-go="s02a"><span class="n">02</span><span class="t"><!--c:stages.1.name-->CAPTURE<!--/c--></span></button>
+    <button data-go="s03"><span class="n">03</span><span class="t"><!--c:stages.2.name-->INTEGRATION<!--/c--></span></button>
+    <button data-go="s04"><span class="n">04</span><span class="t"><!--c:stages.3.name-->INSIGHT<!--/c--></span></button>
+    <button data-go="s05"><span class="n">05</span><span class="t"><!--c:stages.4.name-->RETENTION<!--/c--></span></button>
+  </nav>
+  <div class="progress" id="progress" aria-live="polite">STAGE 1 OF 5 · 1/5 VISITED</div>
+  <button class="profileBtn" id="profileBtn" aria-expanded="false"><!--c:interface.journeyButton-->YOUR LIFECYCLE ↑<!--/c--></button>
+  <div class="profile" id="profile" role="region" aria-label="Your journey">
+    <h3><!--c:interface.journeyTitle-->Your lifecycle on this page<!--/c--></h3>
+    <small><!--c:interface.journeyNote-->Built in this browser from what you do here. Never sent anywhere.<!--/c--></small>
+    <div id="life"></div>
+    <button id="clear"><!--c:interface.journeyClear-->Clear and start over<!--/c--></button>
+  </div>
+</div>
+
+<main>
+  <!-- 01 Arrival: pinned 2.4 screens -->
+  <section class="pin s01" id="s01" data-stage="0" data-scene="0" style="height:491.9vh">
+    <div class="sticky pad">
+      <div class="copy pad">
+        <div id="l1"><h1 class="h-xl"><span class="rise" style="display:inline-block"><!--c:opening.headline-->Growth numbers<br>you can trust<!--/c--></span></h1>
+        <p class="lede rise d1"><!--c:opening.intro-->I take over a loosely run Shopify store and tool stack and make it governed. Scroll: this page runs five of those checks on an invented store.<!--/c--></p></div>
+      </div>
+      <div class="aww"><div class="line2 aw" id="aw">
+        <div class="eyebrow">01 · <!--c:stages.0.name-->AWARENESS<!--/c--></div>
+        <h2>Six orders. Which channel brought each one?</h2>
+        <div>
+          <ol class="rules" id="awRules">
+            <li data-r="1"><button type="button"><span class="n">1</span><span>Lower-case the UTM source; the rules table lists every spelling</span><small>every order gets a channel from the accepted list</small></button></li>
+            <li data-r="2"><button type="button"><span class="n">2</span><span>No UTM tags: the referring site decides</span><small>channel fallback in channel_rules.csv</small></button></li>
+            <li data-r="3"><button type="button"><span class="n">3</span><span>GA4 sessions with no known source stay Unattributed</span><small>every session row maps to a channel from the accepted list</small></button></li>
+          </ol>
+          <p class="idn-answer" id="awAnswer" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <table>
+          <thead><tr><th>Order</th><th>UTM source / medium</th><th class="hide">Referring site</th><th>Channel</th></tr></thead>
+          <tbody id="awRows">
+              <tr data-k="a1"><td>#2641</td><td class="m"><mark>google</mark> / cpc</td><td class="m hide">www.google.example</td><td class="ch"></td></tr>
+              <tr data-k="a2"><td>#2821</td><td class="m"><mark>Google</mark> / cpc</td><td class="m hide">www.google.example</td><td class="ch"></td></tr>
+              <tr data-k="a3"><td>#4585</td><td class="m"><mark>facebook</mark> / paid_social</td><td class="m hide">l.facebook.example</td><td class="ch"></td></tr>
+              <tr data-k="a4"><td>#4092</td><td class="m"><mark>fb</mark> / cpc</td><td class="m hide">l.facebook.example</td><td class="ch"></td></tr>
+              <tr data-k="a5"><td>#4462</td><td class="m"><mark>ig</mark> / cpc</td><td class="m hide">l.facebook.example</td><td class="ch"></td></tr>
+              <tr data-k="a6"><td>#4308</td><td class="m"><mark>none</mark></td><td class="m hide">l.facebook.example</td><td class="ch"></td></tr>
+          </tbody>
+        </table>
+        <p class="aw-totals" id="awTotals"></p>
+      </div></div>
+      <div class="readouts" id="readouts"></div>
+      <div class="hint"><!--c:interface.scrollHint-->SCROLL<!--/c--></div>
+    </div>
+  </section>
+
+  <!-- 02 Capture: which orders count (prototype) -->
+  <section class="pin cap" id="s02a" data-stage="1" data-scene="1" data-step="0" style="height:380vh">
+    <div class="sticky pad">
+      <div>
+        <div class="eyebrow">02 · <!--c:stages.1.name-->CAPTURE<!--/c--></div>
+        <h2 class="h-l">Six rows. How many orders count?</h2>
+        <p class="lede">Six rows from the raw Shopify extract of the invented MomsHerbs store. Scroll to run the rules the model uses to decide which orders count.</p>
+        <ol class="rules" id="capRules">
+          <li data-r="1"><button type="button"><span class="n">1</span><span>One row per order: the copy loaded last wins</span><small>unique order_id in stg_shopify__orders and fct_orders</small></button></li>
+          <li data-r="2"><button type="button"><span class="n">2</span><span>Test orders are out: test flag or a @momsherbs.test email</span><small>assert_revenue_reconciles (the separate recount applies it too)</small></button></li>
+          <li data-r="3"><button type="button"><span class="n">3</span><span>Cancelled orders are out: never charged</span><small>accepted_values on financial_status</small></button></li>
+        </ol>
+        <p class="idn-answer" id="capAnswer" aria-live="polite" aria-atomic="true"></p>
+        <p class="words" id="words" hidden></p>
+        <p class="live" id="live1" hidden></p>
+      </div>
+      <div class="ord">
+        <table>
+          <thead><tr><th>Order</th><th>Email</th><th>Status</th><th class="r">Total</th><th class="hide">Loaded</th></tr></thead>
+          <tbody id="capRows">
+            <tr data-k="r1"><td>#2641<span class="why"></span></td><td class="m">lee.clark<wbr>@example.com</td><td>Paid</td><td class="r">$34.99</td><td class="m hide">6 Dec 2025 15:27</td></tr>
+            <tr data-k="r2"><td>#7686<span class="why"></span></td><td class="m">lisa.chaney<wbr>@example.org</td><td>Paid</td><td class="r">$62.98</td><td class="m hide"><mark>7 Sep 2026 23:42</mark></td></tr>
+            <tr data-k="r3"><td>#7686<span class="why"></span></td><td class="m">lisa.chaney<wbr>@example.org</td><td>Paid</td><td class="r">$62.98</td><td class="m hide"><mark>9 Sep 2026 23:42</mark></td></tr>
+            <tr data-k="r4"><td>#11861<span class="why"></span></td><td class="m">qa+4<wbr>@<mark>momsherbs.test</mark></td><td>Paid · <mark>test</mark></td><td class="r">$34.99</td><td class="m hide">10 Nov 2025 18:56</td></tr>
+            <tr data-k="r5"><td>#11874<span class="why"></span></td><td class="m">qa+17<wbr>@<mark>momsherbs.test</mark></td><td>Paid</td><td class="r">$69.98</td><td class="m hide">23 Nov 2025 13:37</td></tr>
+            <tr data-k="r6"><td>#5805<span class="why"></span></td><td class="m">tammy.morales<wbr>@example.org</td><td><mark>Cancelled</mark></td><td class="r">$34.99</td><td class="m hide">6 Sep 2026 04:14</td></tr>
+          </tbody>
+          <caption>Totals are product sales, before shipping and tax.</caption>
+        </table>
+      </div>
+      <p class="cap-totals" id="capTotals"></p>
+    </div>
+  </section>
+
+  <!-- 02b First steps: reel, 6 screens -->
+  <section class="pin reel" id="s02b" data-stage="1" data-scene="1" style="height:480vh">
+    <div class="sticky">
+      <div class="counter" id="counter"><!--c:reel.counter-->WORK · 01 / 04<!--/c--></div>
+      <div id="cards"></div>
+    </div>
+  </section>
+
+  <section class="pin idn" id="s03" data-stage="2" data-scene="2" data-step="0" style="height:420vh">
+    <div class="sticky pad">
+      <div class="idn-copy">
+        <div class="eyebrow">03 · <!--c:stages.2.name-->INTEGRATION<!--/c--></div>
+        <h2 class="h-l">Five records. How many people?</h2>
+        <p class="lede">One shopper, Lee Clark, as the invented MomsHerbs data holds them: two Shopify accounts and three Klaviyo profiles. Scroll to run the match rules in the order the model runs them.</p>
+        <ol class="rules" id="rules">
+          <li data-r="1"><button type="button"><span class="n">1</span><span>Shopify id on the Klaviyo profile</span><small>assert_profiles_resolve_to_their_customer</small></button></li>
+          <li data-r="2"><button type="button"><span class="n">2</span><span>Same email, trimmed and lower-cased</span><small>assert_no_shared_normalised_email</small></button></li>
+          <li data-r="3"><button type="button"><span class="n">3</span><span>Same phone, reduced to its 10 US digits</span><small>assert_no_shared_normalised_phone</small></button></li>
+        </ol>
+        <p class="idn-answer" id="idnAnswer" aria-live="polite" aria-atomic="true"></p>
+        <p class="more">The same rules and tests run on every build of the <a href="https://momsherbs.tnt-dev-env.workers.dev/demo/">MomsHerbs data model</a>.</p>
+        <p class="live" id="live2"></p>
+      </div>
+      <div class="recs" id="recs">
+        <article class="rec k1" data-k="r1"><h3>Shopify account <span>6200000001016</span></h3><dl><dt>Email</dt><dd>lee.clark<wbr>@example.com</dd><dt>Phone</dt><dd>(510) 555-7906<span class="norm n3"> → 5105557906</span></dd><dt class="created opt">Created</dt><dd class="created opt">6 Dec 2025</dd></dl><p class="why"></p></article>
+        <article class="rec" data-k="r3"><h3>Klaviyo profile <span>…0906</span></h3><dl><dt>Shopify id</dt><dd><mark>6200000001016</mark></dd><dt class="opt">Email</dt><dd class="opt">lee.clark<wbr>@example.com</dd><dt class="created opt">Created</dt><dd class="created opt">6 Dec 2025</dd></dl><p class="why"></p></article>
+        <article class="rec" data-k="r2"><h3>Shopify account <span>6200000050052</span></h3><dl><dt>Email</dt><dd><mark title="leading space">␣L</mark>ee.clark@example.com<span class="norm n2"> → lee.clark@example.com</span></dd><dt class="opt">Phone</dt><dd class="opt">none</dd><dt class="created opt">Created</dt><dd class="created opt">25 Mar 2026</dd></dl><p class="why"></p></article>
+        <article class="rec" data-k="r4"><h3>Klaviyo profile <span>…8339</span></h3><dl><dt class="opt">Shopify id</dt><dd class="opt">none</dd><dt class="opt">Email</dt><dd class="opt">lee.clarkhome@example.org</dd><dt>Phone</dt><dd><mark>(510) 555-7906</mark><span class="norm n3"> → 5105557906</span></dd><dt class="created opt">Created</dt><dd class="created opt">2 Feb 2026</dd></dl><p class="why"></p></article>
+        <article class="rec" data-k="r5"><h3>Klaviyo profile <span>…6253</span></h3><dl><dt class="opt">Shopify id</dt><dd class="opt">none</dd><dt>Email</dt><dd>lee.clark@example.org</dd><dt class="opt">Phone</dt><dd class="opt">none</dd><dt class="created opt">Created</dt><dd class="created opt">17 Dec 2025</dd></dl><p class="why"></p></article>
+      </div>
+      <p class="idn-totals" id="idnTotals"></p>
+    </div>
+  </section>
+  <section class="pin ins" id="s04" data-stage="3" data-scene="3" data-step="0" style="height:380vh">
+    <div class="sticky pad">
+      <div>
+        <div class="eyebrow">04 · <!--c:stages.3.name-->INSIGHT<!--/c--></div>
+        <h2 class="h-l">On 1 November, October&#39;s revenue read $1,743 too high. Then it kept changing.</h2>
+        <p class="lede">Two date rules decide which month a sale or a refund belongs to. Scroll to apply them.</p>
+        <ol class="fixes" id="fixes">
+          <li data-r="1"><button type="button"><span class="n">1</span><span>Date every order in the store&#39;s time zone</span><small>fixture: an order at 23:30 Pacific on 30 Nov counts in November</small><span class="say">Orders from the last evening of September and October were filed in the wrong month, because the report used UTC time. The store runs on Pacific time.</span></button></li>
+          <li data-r="2"><button type="button"><span class="n">2</span><span>Count each refund on the day it&#39;s issued</span><small>assert_revenue_reconciles: net revenue = raw sales − raw refunds, to the cent</small><span class="say">Refunds were booked to the month of the order, so October kept shrinking after it closed.</span></button></li>
+        </ol>
+        <p class="live" id="live3"></p>
+      </div>
+      <div class="fig">
+        <div class="lbl" id="insLbl">October 2026 net revenue, as a quick report showed it on 1 November</div>
+        <div class="nums" aria-live="polite" aria-atomic="true"><span class="was" id="insWas"></span><span class="now" id="insNow">$69,625.80</span><span class="chg" id="insChg"></span></div>
+        <svg id="insChart" viewBox="0 0 560 230" role="img" aria-label=""></svg>
+        <div class="axis">October as read on each date in November. The scale starts at $67,500 so the changes show.</div>
+      </div>
+      <p class="ins-end" id="insEnd"></p>
+    </div>
+  </section>
+  <section class="pin ret" id="s05" data-stage="4" data-scene="4" data-step="0" style="height:360vh">
+    <div class="sticky">
+      <div class="aw" id="ret">
+        <div class="eyebrow">05 · <!--c:stages.4.name-->RETENTION<!--/c--></div>
+        <h2>Six sends on a win-back list. How many should go out?</h2>
+        <div>
+          <ol class="rules" id="retRules">
+            <li data-r="1"><button type="button"><span class="n">1</span><span>One message per person, using the identity from stage 03</span><small>assert_no_shared_normalised_email; assert_no_shared_normalised_phone</small></button></li>
+            <li data-r="2"><button type="button"><span class="n">2</span><span>Email only with consent as of today</span><small>one_current_version and no_overlapping_versions on dim_customer</small></button></li>
+            <li data-r="3"><button type="button"><span class="n">3</span><span>Text only with text-message consent</span><small>marketing consent rule: Shopify for buyers, Klaviyo for sign-ups</small></button></li>
+          </ol>
+          <p class="idn-answer" id="retAnswer" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <table>
+          <thead><tr><th>Send</th><th>To</th><th class="hide">Person</th><th>Result</th></tr></thead>
+          <tbody id="retRows">
+            <tr data-k="t1"><td>Email</td><td class="m">lee.clark@example.com</td><td class="hide">Lee Clark</td><td class="res"></td></tr>
+            <tr data-k="t2"><td>Email</td><td class="m"><mark>␣L</mark>ee.clark@example.com</td><td class="hide">Lee Clark</td><td class="res"></td></tr>
+            <tr data-k="t3"><td>Email</td><td class="m">lee.clarkhome@example.org</td><td class="hide">Lee Clark</td><td class="res"></td></tr>
+            <tr data-k="t4"><td>Text</td><td class="m">(510) 555-7906</td><td class="hide">Lee Clark</td><td class="res"></td></tr>
+            <tr data-k="t5"><td>Email</td><td class="m">sarah.brown@example.com</td><td class="hide">Sarah Brown</td><td class="res"></td></tr>
+            <tr data-k="t6"><td>Text</td><td class="m">(707) 555-6416</td><td class="hide">Sarah Brown</td><td class="res"></td></tr>
+          </tbody>
+        </table>
+        <p class="aw-totals" id="retTotals"></p>
+        <p class="cta">From the first click to the next message, this is the work the role owns. <a class="hand" id="contact" href="https://www.linkedin.com/in/tendao/">Book a call or ask for my résumé</a></p>
+        <p class="live" id="live4" hidden></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script id="site-content">/* Generated from site/content/*.json by `npm run build`. Edit the content there (or in Pages CMS), not here. */
+window.SITE={"stages":[{"name":"AWARENESS","background":"#FFDD00","text":"#125740","accent":"#872634","shaderA":"#FFDD00","shaderB":"#FFDD00"},{"name":"CAPTURE","background":"#FFF8DB","text":"#125740","accent":"#872634","shaderA":"#FFF8DB","shaderB":"#FFF8DB"},{"name":"INTEGRATION","background":"#FFFFFF","text":"#125740","accent":"#872634","shaderA":"#FFFFFF","shaderB":"#FFFFFF"},{"name":"INSIGHT","background":"#125740","text":"#FFF8DB","accent":"#FFDD00","shaderA":"#125740","shaderB":"#125740"},{"name":"RETENTION","background":"#FFDD00","text":"#125740","accent":"#872634","shaderA":"#FFDD00","shaderB":"#FFDD00"}],"networkLabels":["Shopify Plus","Hydrogen","Admin API","Webhooks","Zoho CRM","Salesforce","Klaviyo","Email","SMS","GA4","Google Tag Manager","Meta Conversions API","Meta Ads","Google Ads","Merchant Center","BigQuery","Looker Studio","Mailchimp","OAuth / OIDC","CI/CD","Git","dbt","Cloudflare"],"interface":{"soundOff":"Sound off · tap to turn on","soundOn":"Sound on · tap to turn off","scrollHint":"SCROLL","selectedWork":"WORK","openCaseStudy":"See it running","journeyButton":"YOUR LIFECYCLE ↑","journeyTitle":"Your lifecycle on this page","journeyNote":"Built in this browser from what you do here. Never sent anywhere.","journeyClear":"Clear and start over","liveCapture":"EVENTS CAPTURED","liveIntegration":"PROFILE","liveInsight":"SEGMENT","liveRetention":"NEXT FOR YOU","firstTouch":"First touch","visits":"Visits","segNew":"New visitor","segExplorer":"Explorer","segReturning":"Returning evaluator","segReady":"Ready to talk","score":"Engagement","nbaNew":"Scroll on to the work: this panel learns from what you look at.","nbaUnread":"You haven't opened {title} yet.","nbaReturning":"Welcome back. Pick up where you left off: {title}.","nbaContacted":"Thanks for reaching out. I'll reply on LinkedIn.","nbaAllRead":"You've opened every case study. The next step is a conversation.","stackCentre":"ONE RECORD"},"motion":{"openingHeadline":{"fadeOutStart":0.28,"fadeOutLength":0.112},"secondLine":{"fadeInStart":0.364,"fadeInLength":0.112,"fadeOutStart":2.7,"fadeOutLength":0.112},"textAppear":{"duration":1.1,"lineGap":0.12,"visibleShare":40},"paragraph":{"scrollLength":1.1,"allLitAt":80,"wordFade":0.25},"reel":{"screensPerProject":1.2,"cardFade":0.7},"fadeBlur":14,"switches":{"textAppear":true,"wordByWord":true,"cameraOrbit":true,"zoomPulse":true,"speedStreaks":true,"smoothJumps":true,"caseStudyMotion":true},"ambientSpeed":1,"easing":"easeOutCubic"},"type":{"interface":"Archivo, system-ui,sans-serif"},"style":{"network":{"nodeColour":"#125740","linkColour":"#125740","yourNodeColour":"#125740","speedStreaks":"#125740","zoomWarmColour":"#FFF8DB","largestNode":5.6,"thinnestLink":1.2,"thickestLink":2.8,"linkBrightness":0.85},"labelSizes":{"logo":18,"logoSecondPart":20,"soundButton":12,"stageMenu":11,"progress":11,"journeyButton":11,"readouts":11,"scrollHint":11,"eyebrows":12,"reelCounter":12,"chips":11,"metricLabels":11,"networkLabels":11,"journeyPanel":12},"textColours":{}},"projects":[{"t":"Took over the store and its stack","o":"At a direct-to-consumer startup: shared logins replaced with access profiles, old agency and app access removed, unused apps cancelled, Tag Manager tracking added.","slug":"store-takeover","l":["SHOPIFY PLUS & ACCESS"],"s":["Shopify Plus","Google Tag Manager","GA4","Admin API","Git"],"m":[["~10","PLATFORMS OWNED"],["Day → minutes","THEME RELEASE VALIDATION"]]},{"t":"One customer record","o":"Built the customer data platform in Zoho CRM as the source of truth, fed from Shopify through Admin API middleware that cleans records on the way in.","slug":"one-customer-record","l":["CUSTOMER DATA"],"s":["Shopify Plus","Zoho CRM","Admin API","Webhooks","Klaviyo"],"m":[["~20,000","DUPLICATE RECORDS RESOLVED"]]},{"t":"Paid media and email, in-house","o":"Took Google and Meta ads in-house, held three agencies to targets and replaced one, and built Klaviyo flows segmented by location.","slug":"paid-and-email","l":["PAID MEDIA","EMAIL & SMS"],"s":["Google Ads","Meta Ads","Meta Conversions API","Klaviyo","GA4"],"m":[["~8x","RETURN ON AD SPEND"],["3","AGENCIES MANAGED"]]},{"t":"AI over governed data","o":"A data model for an invented tea brand: raw extracts, dbt on DuckDB, governed metrics, and three agents with rules for what needs a person's approval.","slug":"momsherbs","href":"https://momsherbs.tnt-dev-env.workers.dev/demo/","l":["APPLIED AI","CUSTOMER DATA"],"s":["dbt","Cloudflare","Klaviyo","GA4"],"m":[["13","PLANTED PROBLEMS CAUGHT"],["3","AI AGENTS"]]}]};
+</script>
+<script type="module">
+/* ---------- settings ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PACE=(reduce?.4:1)*window.SITE.motion.ambientSpeed; // ambient keeps running at 0.4x; speed from motion.json
+const DPR=Math.min(devicePixelRatio||1,2); // pixel ratio capped at 2
+const C=window.SITE; // site content (site/content/*.json)
+const PAL=C.stages.map(x=>({bg:x.background,text:x.text,accent:x.accent,sa:x.shaderA,sb:x.shaderB}));
+const NAMES=C.stages.map(x=>x.name);
+const PROJECTS=C.projects; // {t: title, l: lens labels, o: one line, m: [[value,label],...]}
+const ST=C.style,MO=C.motion,SW=MO.switches,hexRGB=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)).join(','); // sizes and colours (site/content/style.json)
+const NP=PROJECTS.length,pad2=n=>String(n).padStart(2,'0');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); // content is text, never HTML
+
+/* ---------- helpers ---------- */
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=t=>1-Math.pow(1-t,3); // easeOutCubic
+const sstep=t=>t*t*(3-2*t); // for fades that must start and end gently
+const hex2=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255]};
+const mix=(a,b,k)=>{const x=hex2(a),y=hex2(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+const mixPal=(A,B,k)=>Object.fromEntries(Object.keys(A).map(key=>[key,mix(A[key],B[key],k)]));
+const rgba=(h,a)=>{const [r,g,b]=hex2(h);return `rgba(${r},${g},${b},${clamp(a)})`};
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- live profile (never sent) ---------- */
+const PKEY='signal-profile-v1';
+let prof=store.get(PKEY,{visits:[],events:[]});
+const L=C.interface,lifeEl=document.getElementById('life');let lifeStage=0;
+const caseNums=name=>new Set(prof.events.filter(e=>e.name===name).map(e=>+((e.detail.match(/project (\d+)/)||[])[1])).filter(Boolean));
+function track(name,detail=''){
+  const e={name,detail,ts:Date.now()};prof.events.push(e);prof.events=prof.events.slice(-60);store.set(PKEY,prof);renderEvents();
+}
+/* The five lifecycle steps, run on this visitor: touchpoint, captured events, one profile record, a segment, a next action. */
+function lifecycle(){
+  const ev=prof.events,viewed=caseNums('case_view'),opened=caseNums('case_open');
+  const stages=new Set(ev.filter(e=>e.name==='stage_view').map(e=>e.detail.slice(0,2)));
+  const contacted=ev.some(e=>e.name==='contact_click'),visits=prof.visits.length,returning=visits>1;
+  const score=Math.min(100,visits*10+stages.size*8+viewed.size*6+opened.size*10+(contacted?30:0));
+  const seg=contacted?L.segReady:returning?L.segReturning:(viewed.size>=2||opened.size)?L.segExplorer:L.segNew;
+  const unread=PROJECTS.map((p,i)=>({p,n:i+1})).filter(x=>!opened.has(x.n)).sort((a,b)=>(viewed.has(b.n)?1:0)-(viewed.has(a.n)?1:0))[0];
+  let nba=L.nbaNew,link=null;
+  if(contacted)nba=L.nbaContacted;else if(viewed.size||opened.size){if(!unread)nba=L.nbaAllRead;else{nba=returning?L.nbaReturning:L.nbaUnread;link=unread.p}}
+  const f=prof.first||{src,ts:Date.now()};
+  const profile={id:prof.id,first_touch:f.src,first_seen:new Date(f.ts).toLocaleDateString('en-CA'),sessions:visits,stages_reached:stages.size+'/5',
+    case_studies_seen:viewed.size,case_studies_opened:opened.size,device:innerWidth<700?'phone':'desktop',contacted};
+  const parts=String(nba).split('{title}');
+  const nbaHTML=link?esc(parts[0])+(link.href?`<a href="${esc(link.href)}" data-nba>${esc(link.t)}</a>`:`<a href="#s02b" data-nba>${esc(link.t)}</a>`)+esc(parts.slice(1).join('')):esc(nba);
+  return {ev,visits,score,seg,nbaHTML,profile,f};
+}
+function renderEvents(){
+  const x=lifecycle(),pf=x.profile;
+  const blk=(i,h)=>`<div class="blk${i===lifeStage?' on':''}"><h4>${pad2(i+1)} · ${esc(NAMES[i])}</h4>${h}</div>`;
+  const dl=o=>`<dl>${Object.entries(o).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+  lifeEl.innerHTML=blk(0,dl({[L.firstTouch]:x.f.src,[L.visits]:x.visits}))
+   +blk(1,`<ol>${x.ev.slice().reverse().slice(0,12).map(e=>`<li>${new Date(e.ts).toTimeString().slice(0,8)} &nbsp;${esc(e.name)}${e.detail?' · '+esc(e.detail):''}</li>`).join('')}</ol>`)
+   +blk(2,dl(pf))
+   +blk(3,`<p>${esc(x.seg)} · ${esc(L.score)} ${x.score}/100</p>`)
+   +blk(4,`<p>${x.nbaHTML}</p>`);
+  const last=x.ev[x.ev.length-1];
+  const live=(id,h)=>{const el=document.getElementById(id);if(el&&el.innerHTML!==h)el.innerHTML=h};
+  live('live1',esc(`${L.liveCapture} · ${x.ev.length}${last?' · LAST: '+last.name.toUpperCase():''}`));
+  live('live2',esc(`${L.liveIntegration} · ${String(pf.id).toUpperCase()} · ${Object.keys(pf).length} FIELDS`));
+  live('live3',esc(`${L.liveInsight} · ${String(x.seg).toUpperCase()} · ${String(L.score).toUpperCase()} ${x.score}/100`));
+  live('live4',`${esc(L.liveRetention)} · ${x.nbaHTML}`);
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-nba]'))track('next_action_click',e.target.textContent)});
+const now=Date.now(),last=prof.visits[prof.visits.length-1],newSession=!last||now-last>18e5; // a new session after 30 minutes away
+if(newSession)prof.visits.push(now);else prof.visits[prof.visits.length-1]=now;
+prof.visits=prof.visits.slice(-20);
+const src=new URLSearchParams(location.search).get('utm_source')||(document.referrer&&new URL(document.referrer).host!==location.host?new URL(document.referrer).hostname.replace(/^www\./,''):'direct');
+if(!prof.id)prof.id='anon-'+Math.random().toString(36).slice(2,8);
+if(!prof.first)prof.first={src,ts:now};
+store.set(PKEY,prof);
+if(newSession){track('session_start','via '+src);if(last)track(now-last>7*864e5?'return_after_7d':'return_visit')}else track('page_view');
+document.getElementById('profileBtn').onclick=e=>{const p=document.getElementById('profile');const o=p.classList.toggle('open');e.target.setAttribute('aria-expanded',o);e.target.textContent=o?String(C.interface.journeyButton).replace('↑','↓'):C.interface.journeyButton};
+document.getElementById('clear').onclick=()=>{prof={visits:[Date.now()],events:[],id:'anon-'+Math.random().toString(36).slice(2,8),first:{src,ts:Date.now()}};store.set(PKEY,prof);track('session_start','via '+src)};
+
+/* ---------- stage 01 readouts ---------- */
+(function(){const d=new Date(),dev=innerWidth<700?'phone':'desktop';
+ document.getElementById('readouts').innerHTML=`ACQUIRED VIA · ${src.toUpperCase()}<br>TIME · ${d.toTimeString().slice(0,5)}<br>DEVICE · ${dev} ${innerWidth}×${innerHeight}<br><span id="ro4">SIGNAL · 1 OF 1,600</span>`;})();
+
+/* ---------- stage 02 words ---------- */
+const wordsEl=document.getElementById('words');
+wordsEl.innerHTML=wordsEl.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');
+const wordSpans=[...wordsEl.children];if(!SW.wordByWord)wordSpans.forEach(w=>w.style.opacity='1'); // switched off: all words lit
+
+/* ---------- reel ---------- */
+const cards=document.getElementById('cards');
+cards.innerHTML=PROJECTS.map((p,i)=>`<article class="card pad" style="padding-top:0;padding-bottom:0" data-i="${i}" aria-hidden="true" inert>
+ <div class="chips">${p.l.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ <h2 class="h-l">${esc(p.t)}</h2><p class="lede">${esc(p.o)}</p>
+ <div class="metrics">${p.m.map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</div>
+ ${p.href?`<a class="hand" href="${esc(p.href)}" data-case="${i}">${esc(C.interface.openCaseStudy)}</a>`:''}</article>`).join('');
+const cardEls=[...cards.children];let reelIdx=-1;const opened=new Set();
+cards.addEventListener('click',e=>{const a=e.target.closest('[data-case]');if(a){track('case_open','project '+(+a.dataset.case+1)+' (clicked)')}});
+document.getElementById('contact').onclick=e=>{if(e.currentTarget.getAttribute('href')==='#')e.preventDefault();track('contact_click')};
+
+/* ---------- headline reveals ---------- */
+requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('#s01 .rise').forEach(el=>el.classList.add('in')),150));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')}),{threshold:MO.textAppear.visibleShare/100});
+document.querySelectorAll('main section:not(#s01) .rise').forEach(el=>io.observe(el));
+
+/* ---------- canvas scenes (Point of light) ---------- */
+let CX=.68,CY=.46;
+const cv=document.getElementById('world');let ctx=cv.getContext('2d');const mainCtx=ctx;let W=0,H=0;
+function fit(){W=innerWidth;H=innerHeight;const ph=W<700;CX=ph?.56:.68;CY=ph?.74:.60;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',()=>{fit();measure()});fit();
+
+function backdrop(c){const g=ctx.createRadialGradient(W*CX,H*CY,0,W*CX,H*CY,Math.max(W,H)*.85);g.addColorStop(0,c.bg);g.addColorStop(.62,c.sa);g.addColorStop(1,c.sb);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function light(c,x,y,R,a,al){const g=ctx.createRadialGradient(x,y,0,x,y,R*6);g.addColorStop(0,rgba(c.text,(.25+.6*a)*al));g.addColorStop(.2,rgba(c.text,(.12+.25*a)*al));g.addColorStop(1,rgba(c.text,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R*6,0,6.283);ctx.fill();ctx.fillStyle=rgba(c.text,al);ctx.beginPath();ctx.arc(x,y,Math.max(1.5,R*.45),0,6.283);ctx.fill()}
+seed=11;const FIELD=Array.from({length:1600},()=>({x:rnd(),y:rnd(),z:.2+rnd()*.8,ph:rnd()*6.28}));
+seed=23;const TREE=[];(function grow(x,y,ang,len,depth){const n=depth===0?3:2+(rnd()<.4?1:0);for(let k=0;k<n;k++){const a=ang+(depth===0?(k/n)*6.283+rnd()*.5:(rnd()-.5)*1.3),l=len*(.65+rnd()*.3);const nx=x+Math.cos(a)*l,ny=y+Math.sin(a)*l*.8;TREE.push({x1:x,y1:y,x2:nx,y2:ny,depth,ph:rnd()});if(depth<2)grow(nx,ny,a,l*.7,depth+1)}})(0,0,0,.16,0);
+const STACK=[...new Set(PROJECTS.flatMap(p=>p.s||[]))].map((name,i,all)=>({name,k:i/all.length,r:i%2?.72:1,a:-Math.PI/2+i/all.length*6.283+(i%2?.18:0),ph:(i*.618)%1}));
+const TIPS=TREE.filter(n=>n.depth===2);const TIP5=[0,1,2,3,4].map(i=>TIPS[Math.floor(i*TIPS.length/5)]);
+seed=37;const ORB=Array.from({length:340},()=>({sx:rnd(),sy:rnd(),r:.08+Math.pow(rnd(),.7)*.28,ph:rnd()*6.283,sp:.5+rnd(),z:rnd()}));
+
+const SCENES=[
+ // 0 Arrival: field; one point brightens, then the camera falls in toward it
+ (c,p,t,al)=>{const e=ease(clamp(p/.5)),fall=ease(clamp((p-.45)/.55));const ox=W*CX,oy=H*CY;
+   for(const q of FIELD){let x=(q.x+Math.sin(t*.00008*q.z+q.ph)*.01)*W,y=(q.y+Math.cos(t*.00006+q.ph)*.008)*H;
+     const k=1+fall*3*q.z;x=ox+(x-ox)*k;y=oy+(y-oy)*k;if(x<-5||x>W+5||y<-5||y>H+5)continue;
+     ctx.fillStyle=rgba(c.text,(.2+.45*q.z)*(1-.55*e)*(1-fall*.6)*al);const r=(.5+q.z*1.1)*(1+fall*1.5*q.z);ctx.fillRect(x,y,r,r)}
+   light(c,ox,oy,2+(e*.05+fall*.03)*Math.min(W,H)*(1+.05*Math.sin(t*.003)),e,al)},
+ // 1 First steps: the stack map. One record in the centre, every tool from the projects around it on two rings;
+ //   spokes grow as the words light up; in the reel the current project's tools light and send data into the record
+ (c,p,t,al,x)=>{const ox=W*CX,oy=H*CY,ph=W<700,R=Math.min(W,H)*(ph?.3:.25),e=ease(clamp(p));
+   const hot=x&&x.proj!=null&&PROJECTS[x.proj]?new Set(PROJECTS[x.proj].s):null;
+   ctx.font=`500 ${ST.labelSizes.networkLabels}px ${C.type.interface}`;ctx.textBaseline='middle';const placed=[],dots=[],jobs=[],lh=ST.labelSizes.networkLabels+4;
+   STACK.forEach(n=>{const g=clamp((e-n.k*.55)/.3);if(g<=0)return;const gg=ease(g);
+     const a=n.a+Math.sin(t*.00005*PACE+n.ph*6)*.04,rr=R*n.r*(.55+.45*gg),X=ox+Math.cos(a)*rr*1.15,Y=oy+Math.sin(a)*rr*.9;
+     const lit=hot?hot.has(n.name):false,on=!hot||lit;
+     ctx.strokeStyle=rgba(c.text,(lit?.55:on?.24:.1)*gg*al);ctx.lineWidth=lit?1.4:1;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(X,Y);ctx.stroke();
+     if(lit){for(const o of [0,.5]){const f=(t*.00035*PACE+n.ph+o)%1,px=X+(ox-X)*f,py=Y+(oy-Y)*f;ctx.fillStyle=rgba(c.accent,.9*Math.sin(f*Math.PI)*al);ctx.beginPath();ctx.arc(px,py,2,0,6.283);ctx.fill()}
+       const gl=ctx.createRadialGradient(X,Y,0,X,Y,22);gl.addColorStop(0,rgba(c.accent,.55*gg*al));gl.addColorStop(1,rgba(c.accent,0));ctx.fillStyle=gl;ctx.beginPath();ctx.arc(X,Y,22,0,6.283);ctx.fill()}
+     ctx.beginPath();ctx.arc(X,Y,lit?5:3.2,0,6.283);
+     if(on){ctx.fillStyle=rgba(c.text,(lit?1:.75)*gg*al);ctx.fill()}else{ctx.strokeStyle=rgba(c.text,.35*gg*al);ctx.lineWidth=1;ctx.stroke()}
+     if(ph&&hot&&!lit){dots.push({l:X-6,r:X+6,y:Y});return} // on phones only the lit tools are named
+     jobs.push({n,X,Y,a,alpha:(lit?.95:on?.6:.25)*gg*al})});
+   for(const j of jobs)dots.push({l:j.X-6,r:j.X+6,y:j.Y});
+   ctx.textAlign='left';
+   for(const j of jobs){const tw=ctx.measureText(j.n.name).width;let lx=Math.cos(j.a)>=0?j.X+10:j.X-10-tw;lx=clamp(lx,8,W-8-tw);
+     const hit=ly=>placed.concat(dots.filter(q=>q.l!==j.X-6)).some(q=>lx<q.r+4&&lx+tw>q.l-4&&Math.abs(ly-q.y)<lh);
+     let ly=j.Y;for(let k=0;k<4&&hit(ly);k++)ly+=lh; // step down past labels and dots already there
+     placed.push({l:lx,r:lx+tw,y:ly});
+     let cover=1;if(MENU&&lx<MENU.right+8&&lx+tw>MENU.left-8&&ly>MENU.top-12&&ly<MENU.bottom+12)cover=.1; // keep clear of the stage menu
+     ctx.fillStyle=rgba(ST.textColours.networkLabels||c.text,j.alpha*cover);ctx.fillText(j.n.name,lx,ly)}
+   light(c,ox,oy,2+Math.min(W,H)*.03,1,al);
+   if(e>.6){ctx.textAlign='center';ctx.fillStyle=rgba(c.text,.8*clamp((e-.6)/.3)*al);ctx.fillText(C.interface.stackCentre||'',ox,oy+Math.min(W,H)*.03+20);ctx.textAlign='left'}},
+ // 2 Habit: orbit
+ (c,p,t,al)=>{const e=ease(clamp(p*1.2)),ox=W*CX,oy=H*CY,u=Math.min(W,H);
+   ORB.forEach(q=>{const a=q.ph+t*.0003*q.sp/(q.r*4),tx=ox+Math.cos(a)*q.r*u*1.3,ty=oy+Math.sin(a)*q.r*u*.95,wx=(q.sx+Math.sin(t*.0002+q.ph)*.03)*W,wy=(q.sy+Math.cos(t*.00017+q.ph)*.03)*H,k=clamp(e*1.2-q.z*.2);
+     ctx.fillStyle=rgba(c.text,(.25+.5*k)*al);ctx.beginPath();ctx.arc(wx+(tx-wx)*k,wy+(ty-wy)*k,1+q.z*1.4,0,6.283);ctx.fill()});
+   light(c,ox,oy,2+u*.035,.8+.2*e,al)},
+ // 3 Staying: rings
+ (c,p,t,al)=>{const e=clamp(p*1.2),ox=W*CX,oy=H*CY,u=Math.min(W,H);
+   for(let k=0;k<8;k++){const g=ease(clamp((e-k/8*.9)/.25));if(g<=0)continue;const R=(.045+k*.045)*u*g;ctx.beginPath();
+     for(let i=0;i<=120;i++){const a=i/120*6.283,w=1+.025*Math.sin(a*5+k*1.7)+.015*Math.sin(a*11+k);const X=ox+Math.cos(a)*R*w*1.15,Y=oy+Math.sin(a)*R*w;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}
+     ctx.strokeStyle=rgba(k%2?c.accent:c.text,(.18+.25*(1-k/8))*(.6+.4*g)*al);ctx.lineWidth=k%2?1.6:1;ctx.stroke()}
+   light(c,ox,oy,2+u*.03*(1+.04*Math.sin(t*.0025)),1,al)},
+ // 4 Come back: drift away, curve back, relight; the field returns
+ (c,p,t,al)=>{const u=Math.min(W,H),home={x:W*CX,y:H*CY},far={x:W*.74,y:H*.06};
+   const at=v=>{if(v<.45){const k=ease(v/.45);return {x:home.x+(far.x-home.x)*k,y:home.y+(far.y-home.y)*k,a:1-.8*k}}
+     if(v<.85){const k=(v-.45)/.4,cx=W*.78,cy=H*1.02;return {x:(1-k)*(1-k)*far.x+2*(1-k)*k*cx+k*k*home.x,y:(1-k)*(1-k)*far.y+2*(1-k)*k*cy+k*k*home.y,a:.2+.3*k}}
+     return {x:home.x,y:home.y,a:.5+.5*ease((v-.85)/.15)}};
+   const relit=ease(clamp((p-.85)/.15));
+   for(const q of FIELD){ctx.fillStyle=rgba(c.text,(.2+.45*q.z)*(.15+.6*relit)*al);const r=.5+q.z*1.1;ctx.fillRect((q.x+Math.sin(t*.00008*q.z+q.ph)*.01)*W,(q.y+Math.cos(t*.00006+q.ph)*.008)*H,r,r)}
+   ctx.beginPath();for(let i=0;i<=80;i++){const q=at(i/80*Math.min(p,.85));i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}
+   ctx.setLineDash([2,6]);ctx.strokeStyle=rgba(c.text,.35*al);ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);
+   const q=at(p);light(c,q.x,q.y,2+u*.03*q.a,q.a,al)}];
+
+/* ---------- scroll model: progress per section, written to CSS variables ---------- */
+const SECS=[...document.querySelectorAll('main section')].map(el=>({el,id:el.id,stage:+el.dataset.stage,scene:+el.dataset.scene,top:0,h:0}));
+function measure(){let y=0;SECS.forEach(s=>{const r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.h=r.height})}
+measure();addEventListener('load',measure);
+const visited=new Set();let curStage=-1;
+const menuBtns=[...document.querySelectorAll('#menu button')];
+menuBtns.forEach((b,i)=>b.onclick=()=>{const s=SECS.find(x=>x.id===b.dataset.go);scrollTo({top:s.top+(i===0?0:1),behavior:reduce||!SW.smoothJumps?'auto':'smooth'});track('menu_jump',NAMES[i].toLowerCase())});
+
+/* sound: synthesized, off by default; master gain starts at 0 */
+let AC=null,master=null,oscs=[],soundOn=false;
+document.getElementById('sound').onclick=e=>{
+ if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=0;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;
+  [55,82.5,110.2].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=i?'sine':'triangle';o.frequency.value=f;g.gain.value=[.5,.3,.15][i];o.connect(g).connect(lp);o.start();oscs.push(o)});
+  lp.connect(master).connect(comp).connect(AC.destination)}
+ soundOn=!soundOn;AC.resume();master.gain.setTargetAtTime(soundOn?.12:0,AC.currentTime,.4);
+ e.target.textContent=soundOn?C.interface.soundOn:C.interface.soundOff;e.target.setAttribute('aria-pressed',soundOn);track(soundOn?'sound_on':'sound_off')};
+const BASE=[55,61.7,69.3,73.4,82.5];
+
+
+
+
+
+/* ---------- stage 01: which channel brought each order (prototype) ----------
+   Orders from the MomsHerbs raw Shopify extract; channels from demo/dbt/seeds/channel_rules.csv, applied in Python. */
+const AWR={el:document.getElementById('aw'),step:-1,seen:0,
+  ch:{a1:[1,'Paid Search'],a2:[1,'Paid Search'],a3:[1,'Paid Social'],a4:[1,'Paid Social'],a5:[1,'Paid Social'],a6:[2,'Organic Social','No tags: maybe an ad, but the data can\u2019t say.']},
+  answers:['','Five spellings, two channels: Paid Search and Paid Social.','The sixth order has no tags, so its referring site decides: Organic Social.','Three channels in all. Visits GA4 can\u2019t place keep their own row.'],
+  totals:['Whole extract: <b>10,826</b> orders that count. The UTM source comes in <b>8</b> spellings, or not at all.',
+    'Rule 1: the 8 spellings land on 4 channels. <b>1,803</b> orders used a variant: Facebook, fb, ig or Google.',
+    'Rule 2: <b>4,766</b> orders have no UTM tags. In this invented data we know <b>251</b> were ad clicks that lost them, so paid is understated, and the report says so.',
+    'Rule 3: <b>12,049</b> of 828,675 GA4 sessions (1.45%) have no known source. They stay as Unattributed, so session totals match GA4.'],
+  at:[.6,1.15,1.65,2.25]};
+function setAw(st){if(st===AWR.step)return;AWR.step=st;
+  AWR.el.querySelectorAll('#awRules li').forEach(li=>li.classList.toggle('on',+li.dataset.r<=st));
+  AWR.el.querySelectorAll('#awRows tr').forEach(tr=>{const c=AWR.ch[tr.dataset.k],td=tr.querySelector('.ch');
+    td.innerHTML=st>=c[0]?esc(c[1])+(c[2]?`<span class="why">${esc(c[2])}</span>`:''):''});
+  document.getElementById('awAnswer').textContent=AWR.answers[st];
+  document.getElementById('awTotals').innerHTML=(innerWidth<700?AWR.totals.slice(st,st+1):AWR.totals.slice(0,st+1)).join('<br>');
+  if(st>AWR.seen){for(let n=AWR.seen+1;n<=st;n++)track('channel_rule','rule '+n+' applied');AWR.seen=st}}
+AWR.el.querySelectorAll('#awRules button').forEach(b=>b.onclick=()=>{const S=SECS.find(x=>x.id==='s01'),r=+b.closest('li').dataset.r;
+  scrollTo({top:S.top+AWR.at[r]/TL.span*Math.max(1,S.h-innerHeight),behavior:reduce||!SW.smoothJumps?'auto':'smooth'})});
+setAw(0);
+
+
+/* ---------- stage 05: who can be messaged (prototype) ----------
+   Buyers with no order since 1 Sep 2026 in the MomsHerbs data; people resolved with stage 03's rules and
+   consent from the person's earliest Shopify account, computed in Python from the stated rules. */
+const RET={el:document.getElementById('ret'),step:-1,seen:0,
+  res:{t1:[0,'Sends'],t2:[1,'Out: same person as above'],t3:[1,'Out: same person as above'],t4:[0,'Sends'],t5:[2,'Out: unsubscribed on 10 Jun 2026'],t6:[3,'Out: no text consent']},
+  answers:['','Four sends. Lee gets one email, not three.','Three sends. Sarah unsubscribed in June; the old consent no longer counts.','Two sends, both to Lee: one email and one text.'],
+  totals:['Win-back list: buyers with no order since 1 Sep 2026. <b>4,513</b> email addresses on file.',
+    'Rule 1: <b>4,352</b> people. 161 addresses belonged to someone already on the list.',
+    'Rule 2: <b>3,064</b> people can be emailed today; <b>1,288</b> never subscribed or withdrew.',
+    'Rule 3: <b>901</b> people can get a text. 3,821 phone numbers were on file.'],
+  stops:[.05,.3,.55,.85]};
+function setRet(st){if(st===RET.step)return;RET.step=st;
+  RET.el.querySelectorAll('#retRules li').forEach(li=>li.classList.toggle('on',+li.dataset.r<=st));
+  RET.el.querySelectorAll('#retRows tr').forEach(tr=>{const r=RET.res[tr.dataset.k],td=tr.querySelector('.res');
+    const out=r[0]>0&&st>=r[0];td.textContent=out?r[1]:st===3?'Sends':'';td.style.color=out?'#872634':''});
+  document.getElementById('retAnswer').textContent=RET.answers[st];
+  document.getElementById('retTotals').innerHTML=(innerWidth<700?RET.totals.slice(st,st+1):RET.totals.slice(0,st+1)).join('<br>');
+  if(st>RET.seen){for(let n=RET.seen+1;n<=st;n++)track('consent_rule','rule '+n+' applied');RET.seen=st}}
+RET.el.querySelectorAll('#retRules button').forEach(b=>b.onclick=()=>{const S=SECS.find(x=>x.id==='s05'),r=+b.closest('li').dataset.r;
+  scrollTo({top:S.top+RET.stops[r]*Math.max(1,S.h-innerHeight),behavior:reduce||!SW.smoothJumps?'auto':'smooth'})});
+setRet(0);
+
+/* ---------- stage 02: which orders count (prototype) ----------
+   Rows and counts from the MomsHerbs generator's raw Shopify extract (seeded, invented data). */
+const CAP={el:document.getElementById('s02a'),step:-1,seen:0,
+  out:{r3:[1,'Out: an earlier copy of #7686','Out: earlier copy'],r2:[1,''],r4:[2,'Out: test order (flag)','Out: test'],r5:[2,'Out: test order (email only, no flag)','Out: test, email only'],r6:[3,'Out: cancelled, never charged','Out: cancelled']},
+  answers:['','Five orders. The second copy of #7686 wins; the first is dropped.','Three orders. One test order had no flag, only the email.','Two orders count: Lee Clark\u2019s and #7686.'],
+  totals:['Whole extract: <b>10,921</b> rows.',
+    'Rule 1: <b>10,881</b> orders. 40 were loaded twice; $2,494.60 would have counted twice.',
+    'Rule 2: <b>10,856</b> orders. 25 test orders out ($1,675.52); 12 had only the email.',
+    'Rule 3: <b>10,826</b> orders count. 30 cancelled out ($2,234.87). Product sales that count: <b>$737,426.13</b>, the same figure the separate recount starts from.'],
+  stops:[.05,.3,.55,.85]};
+function setCap(st){if(st===CAP.step)return;CAP.step=st;const E=CAP.el;E.dataset.step=st;
+  E.querySelectorAll('#capRules li').forEach(li=>li.classList.toggle('on',+li.dataset.r<=st));
+  E.querySelectorAll('#capRows tr').forEach(tr=>{const k=tr.dataset.k,o=CAP.out[k],w=tr.querySelector('.why');
+    const out=o&&k!=='r2'&&st>=o[0];tr.classList.toggle('out',!!out);w.textContent=out?o[innerWidth<700?2:1]:'';
+    tr.classList.toggle('keep',st===3&&!out)});
+  document.getElementById('capAnswer').textContent=CAP.answers[st];
+  document.getElementById('capTotals').innerHTML=(innerWidth<700?CAP.totals.slice(st,st+1):CAP.totals.slice(0,st+1)).join('<br>');
+  if(st>CAP.seen){for(let n=CAP.seen+1;n<=st;n++)track('order_rule','rule '+n+' passed');if(st===3)track('orders_counted','6 rows → 2 orders');CAP.seen=st}}
+CAP.el.querySelectorAll('#capRules button').forEach(b=>b.onclick=()=>{const S=SECS.find(x=>x.id==='s02a'),r=+b.closest('li').dataset.r;
+  scrollTo({top:S.top+CAP.stops[r]*Math.max(1,S.h-innerHeight),behavior:reduce||!SW.smoothJumps?'auto':'smooth'})});
+setCap(0);
+
+/* ---------- stage 03: identity resolution on one shopper (prototype) ----------
+   Records and counts come from the MomsHerbs generator (seeded, invented data): demo/generate/generate.py.
+   Scrolling runs the rules; the rule buttons jump to the same place. */
+const IDN={el:document.getElementById('s03'),step:-1,seen:0,
+  why:{r3:[1,'Merged into 6200000001016: same Shopify id'],r2:[2,'Merged into 6200000001016: same email once trimmed and lower-cased'],r4:[3,'Merged into 6200000001016: same phone, 10 digits']},
+  answers:['','One customer so far, with two records. Three to go.','Three records, one customer. Two to go.','Four records, one customer. One record left over.','Two people: one customer with four records, and one sign-up. A shared name is never a match.'],
+  totals:['Whole dataset: <b>6,980</b> Shopify accounts and <b>8,357</b> Klaviyo profiles.',
+    'Rule 1 links <b>6,114</b> profiles to a Shopify customer by id.',
+    'Rule 2: <b>6,980</b> Shopify accounts become <b>6,860</b> people (120 merged).',
+    'Rule 3: <b>6,800</b> people (60 more merged); <b>50</b> more profiles linked; <b>2,193</b> profiles are sign-ups only.',
+    'All three tests pass. Name, address and consent come from the earliest Shopify account.'],
+  stops:[.05,.24,.45,.67,.9]};
+function setIdn(st){if(st===IDN.step)return;IDN.step=st;const E=IDN.el;E.dataset.step=st;
+  E.querySelectorAll('.rules li').forEach(li=>li.classList.toggle('on',+li.dataset.r<=st));
+  E.querySelectorAll('.rec').forEach(r=>{const k=r.dataset.k,w=IDN.why[k],p=r.querySelector('.why');
+    const gone=w&&st>=w[0];r.classList.toggle('gone',!!gone);
+    if(k==='r1'){r.classList.toggle('key',st>=1);p.textContent=st>=1?`Customer key: the earliest Shopify account · ${1+[1,2,3].filter(n=>st>=n).length} records linked`:''}
+    else if(k==='r5'){r.classList.toggle('apart',st>=4);p.textContent=st>=4?'Kept apart: same name, no shared id, email or phone':''}
+    else p.textContent=gone?w[1]:''});
+  document.getElementById('idnAnswer').textContent=IDN.answers[st];
+  document.getElementById('idnTotals').innerHTML=(innerWidth<700?IDN.totals.slice(st,st+1):IDN.totals.slice(0,st+1)).join('<br>');
+  if(st>IDN.seen){for(let n=IDN.seen+1;n<=Math.min(st,3);n++)track('identity_rule','rule '+n+' passed');if(st===4&&IDN.seen<4)track('identity_resolved','5 records → 2 people');IDN.seen=Math.max(IDN.seen,st)}}
+IDN.el.querySelectorAll('.rules button').forEach(b=>b.onclick=()=>{const S=SECS.find(x=>x.id==='s03'),r=+b.closest('li').dataset.r;
+  scrollTo({top:S.top+IDN.stops[r]*Math.max(1,S.h-innerHeight),behavior:reduce||!SW.smoothJumps?'auto':'smooth'})});
+setIdn(0);
+
+
+/* ---------- stage 04: October net revenue, two date rules (prototype) ----------
+   Figures recomputed from the MomsHerbs generator's raw orders with the independent check's rules
+   (demo/checks/independent_recon.py): one row per order, tests and cancelled out, product subtotal. */
+const INS={el:document.getElementById('s04'),step:-1,seen:0,
+  days:['1 Nov','8 Nov','15 Nov','22 Nov','1 Dec'],
+  lines:[{k:'q',name:'Quick report',v:[69625.80,69105.45,68638.08,68568.10,68568.10]},
+         {k:'p',name:'Pacific dates',v:[68823.42,68303.07,67835.70,67765.72,67765.72]},
+         {k:'g',name:'Governed',v:[67882.68,67882.68,67882.68,67882.68,67882.68]}],
+  now:[69625.80,68823.42,67882.68,67882.68],
+  lbl:['October 2026 net revenue, as a quick report showed it on 1 November','After rule 1: Pacific dates','After rule 2: the governed figure, on any date','The governed figure, on any date'],
+  end:['','October drops $802.38: 20 orders from the evening of 30 September leave it and 9 from the evening of 31 October join it.',
+    'October now counts the $940.74 refunded in October, even for September orders. It no longer loses the $1,057.70 refunded in November. It settles at $67,882.68 and stays there.',
+    'This matches a separate recount from the raw orders, to the cent. Also caught: one day of Meta spend that arrived four days late, flagged by a warning test.'],
+  stops:[.08,.32,.58,.86]};
+const usd=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function drawIns(st){const sv=document.getElementById('insChart'),ph=innerWidth<700,X0=10,X1=ph?150:370,Yt=12,Yb=200,lo=67500,hi=69800;
+  const x=i=>X0+i*(X1-X0)/4,y=v=>Yt+(hi-v)/(hi-lo)*(Yb-Yt);
+  const show=[[0],[0,1],[0,1,2],[0,1,2]][st],cur=[0,1,2,2][st];
+  const tx=C.stages[3].text,ac=C.stages[3].accent;
+  sv.setAttribute('viewBox',ph?'0 0 330 230':'0 0 560 230');let h='';INS.days.forEach((d,i)=>(!ph||i%2===0)&&(h+=`<text x="${x(i)}" y="222" font-size="12" fill="${tx}" opacity=".85" text-anchor="${i?i===4?'end':'middle':'start'}">${d}</text>`));
+  const ly={};show.map(li=>[li,y(INS.lines[li].v[4])+4]).sort((a,b)=>a[1]-b[1]).forEach(([li,v],k,a)=>{ly[li]=k&&v-ly[a[k-1][0]]<17?ly[a[k-1][0]]+17:v});
+  show.forEach(li=>{const L=INS.lines[li],on=li===cur,col=li===2?ac:tx,dash=li===2?'':li===0?'6 5':'2 4';
+    const pts=L.v.map((v,i)=>x(i)+','+y(v).toFixed(1)).join(' ');
+    h+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${on?3:1.5}" stroke-dasharray="${dash}" opacity="${on?1:.45}"/>`;
+    h+=`<circle cx="${x(4)}" cy="${y(L.v[4]).toFixed(1)}" r="${on?4:2.5}" fill="${col}" opacity="${on?1:.45}"/>`;
+    h+=`<text x="${x(4)+10}" y="${ly[li].toFixed(1)}" font-size="13" fill="${tx}" opacity="${on?1:.85}">${L.name} ${usd(L.v[4]).replace('.00','')}</text>`});
+  sv.innerHTML=h;
+  sv.setAttribute('aria-label','October net revenue as read through November. '+show.map(li=>{const L=INS.lines[li];return `${L.name}: ${usd(L.v[0])} on 1 Nov, ${usd(L.v[4])} on 1 Dec`}).join('. '));}
+function setIns(st){if(st===INS.step)return;const prev=INS.step;INS.step=st;const E=INS.el;E.dataset.step=st;
+  E.querySelectorAll('.fixes li').forEach(li=>{const r=+li.dataset.r;li.classList.toggle('on',r<=st);li.classList.toggle('cur',r===Math.min(st,2))});
+  document.getElementById('insNow').textContent=usd(INS.now[st]);
+  document.getElementById('insWas').textContent=st>0&&st<3?usd(INS.now[st-1]):'';
+  document.getElementById('insChg').textContent=st===1?'−$802.38':st===2?'−$940.74':'';
+  document.getElementById('insLbl').textContent=INS.lbl[st];
+  document.getElementById('insEnd').textContent=INS.end[st];
+  drawIns(st);
+  if(st>INS.seen){for(let n=INS.seen+1;n<=Math.min(st,2);n++)track('insight_rule','rule '+n+' applied');if(st===3)track('insight_reconciled','October matches the raw recount');INS.seen=Math.max(INS.seen,st)}}
+INS.el.querySelectorAll('.fixes button').forEach(b=>b.onclick=()=>{const S=SECS.find(x=>x.id==='s04'),r=+b.closest('li').dataset.r;
+  scrollTo({top:S.top+INS.stops[r]*Math.max(1,S.h-innerHeight),behavior:reduce||!SW.smoothJumps?'auto':'smooth'})});
+setIns(0);addEventListener('resize',()=>drawIns(INS.step));
+
+/* ---------- test and review flags (?freeze=1 ?blockout=1 ?perf=1) ---------- */
+const Q=new URLSearchParams(location.search);
+const FREEZE=Q.has('freeze'),BLOCKOUT=Q.has('blockout'),PERF=Q.has('perf');
+if(BLOCKOUT){const G=[['#4a4a4a','#3a3a3a','#2a2a2a'],['#6a6a6a','#5a5a5a','#4a4a4a'],['#bdbdbd','#aaaaaa','#909090'],['#3c3c3c','#2c2c2c','#1c1c1c'],['#7a7a7a','#6a6a6a','#5a5a5a']];
+  PAL.forEach((pp,i)=>{pp.bg=G[i][0];pp.sa=G[i][1];pp.sb=G[i][2];pp.accent=i==2?'#222222':'#dddddd';pp.text=i==2?'#111111':'#ffffff'})}
+
+/* ---------- 01 → 02: the network and the fall into your node ----------
+   Camera distance on a log curve; stage 02 lives inside the node (portal) and is
+   the same image as stage 02 on its own once the lens fills the screen, so nothing ever switches. */
+const FR=document.getElementById('front'),fctx=FR.getContext('2d');
+
+const SOURCE_NODE=(()=>{const q=new URLSearchParams(location.search),s=(q.get('utm_source')||'').toLowerCase(),ref=(document.referrer?new URL(document.referrer).hostname:'').replace(/^www\./,'');
+  if(q.has('gclid'))return 'Google Ads';if(q.has('fbclid'))return 'Meta Ads';if(q.has('ttclid'))return 'TikTok';
+  const k=s||ref;if(!k)return 'Direct';
+  const map=[[/linkedin|lnkd/,'LinkedIn'],[/google/,'Google Search'],[/facebook|instagram|meta/,'Meta Ads'],[/tiktok/,'TikTok'],[/^t\.co$|twitter|x\.com/,'X'],[/youtube/,'YouTube'],[/mail|newsletter|email/,'Email'],[/sms|text/,'SMS'],[/qr/,'QR code']];
+  for(const [r,n] of map)if(r.test(k))return n;return 'Referral · '+k})();
+const NET_NAMES=C.networkLabels;
+let NET=null;let mainKey=null,frontDirty=false,lastCam='';
+/* Stage 01 web: links fade linearly with distance (150 px, opacity 0.4 to 0), nodes at opacity 0.5 with a
+   random radius up to 3 px, lines to the pointer within 140 px, 4 nodes added per click, round edge fade at 80%.
+   Nodes live in 3D and drift in 3D, links are found in screen space, so the web forms and breaks as you drift
+   and as the camera falls; labelled channels and tools never link to each other. */
+/* stage 01 timeline in screens of scroll: the 300° orbit turns at ~85° a screen */
+const TL={bright:.308,swing0:.392,reveal:.14,swingLen:2.367,fall0:2.759,fallLen:.9,em0:3.619,emLen:.3,span:3.919,yaw:200*Math.PI/180, // 200° orbit, long smooth zoom
+  copy:{o1:[MO.openingHeadline.fadeOutStart,MO.openingHeadline.fadeOutLength],o2in:[MO.secondLine.fadeInStart,MO.secondLine.fadeInLength],o2out:[MO.secondLine.fadeOutStart,MO.secondLine.fadeOutLength]}}; // text timing from site/content/motion.json
+const WEB={total:300,glowCount:20,D3:7.4,linkA:ST.network.linkBrightness,lineW:2,grab:140,grabA:1,push:1,maxPush:20,node:ST.network.nodeColour};
+/* the look of your node at rest (white core about 3 px, soft glow about 30 px), drawn once and reused for its 100 look-alikes */
+const GLOWS=[];const GLOW=(()=>{const c=document.createElement('canvas'),S=128;c.width=c.height=S;const g=c.getContext('2d'),m=S/2,k=S/60;
+  const gr=g.createRadialGradient(m,m,0,m,m,30*k);const YN=hexRGB(ST.network.yourNodeColour);gr.addColorStop(0,`rgba(${YN},.3)`);gr.addColorStop(.2,`rgba(${YN},.14)`);gr.addColorStop(1,`rgba(${YN},0)`);g.fillStyle=gr;g.fillRect(0,0,S,S);
+  const h=g.createRadialGradient(m,m,0,m,m,6.1*k);h.addColorStop(0,`rgba(${YN},1)`);h.addColorStop(.52,`rgba(${YN},.97)`);h.addColorStop(1,`rgba(${YN},0)`);g.fillStyle=h;g.beginPath();g.arc(m,m,6.1*k,0,6.283);g.fill();return c})();
+// the same glow pre-drawn at fixed pixel sizes, so drawing one is a straight copy (no rescaling each frame)
+for(const px of [60]){ // your node at rest: 30 px glow radius
+const d=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas');c.width=c.height=Math.round(px*d);c.getContext('2d').drawImage(GLOW,0,0,c.width,c.height);GLOWS.push({px,c})}
+function buildNet(){
+  seed=91;
+  const names=NET_NAMES.filter(n=>n!==SOURCE_NODE),NN=names.length,NF=WEB.total-NN,CAP=WEB.total+WEB.maxPush;
+  // the same large world as the earlier web: 60 × 34 × 60 units, fitted to the screen's shape
+  const asp=innerWidth/innerHeight,hx=30*clamp(asp/1.6,.32,1.3),BOX={x0:-hx,x1:hx,y0:-17,y1:17,z0:-28,z1:28}; // centred on your node so every angle of the 300° orbit has nodes to explore
+  const base=new Float32Array(CAP*3),amp=new Float32Array(CAP*3),ph=new Float32Array(CAP*3),pos=new Float32Array(CAP*3),size=new Float32Array(CAP),kind=new Float32Array(CAP),bri=new Float32Array(CAP),glow=new Uint8Array(CAP);
+  const yF=-TL.yaw,tF=.34,FD=[Math.sin(yF)*Math.cos(tF),Math.sin(tF),Math.cos(yF)*Math.cos(tF)]; // direction the camera falls in from, after the orbit
+  const ok=(x,y,z,n)=>{if(Math.hypot(x,y,z)<2.2)return false;const t=x*FD[0]+y*FD[1]+z*FD[2];if(t>-2&&Math.hypot(x-FD[0]*t,y-FD[1]*t,z-FD[2]*t)<1.6)return false; // clear of your node and the flight path
+    for(let j=0;j<n;j++){const dx=x-base[j*3],dy=y-base[j*3+1],dz=z-base[j*3+2];if(dx*dx+dy*dy+dz*dz<2.6)return false}return true};
+  const TIERS=[1.6,2.6,3.8,5.2]; // staggered disc radii in px (at the distance of your node), all smaller than your node
+  const add=(i,kd,gl,at)=>{let x,y,z,tries=0;if(at){[x,y,z]=at}else do{x=BOX.x0+rnd()*(BOX.x1-BOX.x0);y=BOX.y0+rnd()*(BOX.y1-BOX.y0);z=BOX.z0+rnd()*(BOX.z1-BOX.z0)}while(!ok(x,y,z,i)&&++tries<120);
+    base[i*3]=x;base[i*3+1]=y;base[i*3+2]=z;for(let a=0;a<3;a++){amp[i*3+a]=.3+rnd()*.6;ph[i*3+a]=rnd()*6.283}
+    glow[i]=gl?1:0;kind[i]=kd;
+    if(gl){bri[i]=1;size[i]=0}else{const t=kd===1?2:Math.min(3,Math.floor(Math.pow(rnd(),1.6)*4));size[i]=TIERS[t]*(.9+.15*rnd());bri[i]=kd===1?.95:.55+.12*t+.1*rnd()}};
+  // 26 labelled channels and tools, 100 look-alikes of your node, the rest staggered discs, mixed through the volume
+  const order=[...Array(NN).fill(1),...Array(WEB.glowCount).fill(2),...Array(NF-WEB.glowCount).fill(0)].sort(()=>rnd()-.5);const named=[];let ni=0;
+  order.forEach((t,i)=>{add(i,t===1?1:0,t===2);if(t===1)named.push({n:names[ni++],i})});
+  const D3=WEB.D3*Math.cbrt(hx/30); // same link density whatever the screen's shape
+  return {D3,named,base,amp,ph,pos,size,kind,bri,glow,count:WEB.total,CAP,add,
+    sx:new Float32Array(CAP),sy:new Float32Array(CAP),sa:new Float32Array(CAP),sd:new Float32Array(CAP),
+    };
+}
+/* our own camera: looks at your node (the origin) from (ex,ey,ez) with "up" = +y, perspective with
+   vertical field of view fov, and holds the origin at (CX·W, CY·H) on screen; replaces three.js */
+const CAM={ex:0,ey:0,ez:1,r:[1,0,0],u:[0,1,0],f:[0,0,-1],fpx:1,
+  set(ex,ey,ez,fov){this.ex=ex;this.ey=ey;this.ez=ez;const l=Math.hypot(ex,ey,ez),fx=-ex/l,fy=-ey/l,fz=-ez/l;this.f=[fx,fy,fz];
+    const rl=Math.hypot(fz,fx),rx=-fz/rl,rz=fx/rl;this.r=[rx,0,rz];this.u=[-rz*fy,rz*fx-rx*fz,rx*fy];this.fpx=(H/2)/Math.tan(fov*Math.PI/360)},
+  depth(x,y,z){const f=this.f;return (x-this.ex)*f[0]+(y-this.ey)*f[1]+(z-this.ez)*f[2]},
+  toScreen(x,y,z,out){const dx=x-this.ex,dy=y-this.ey,dz=z-this.ez,r=this.r,u=this.u,f=this.f,zc=dx*f[0]+dy*f[1]+dz*f[2];
+    out[0]=W*CX+(dx*r[0]+dz*r[2])/zc*this.fpx;out[1]=H*CY-(dx*u[0]+dy*u[1]+dz*u[2])/zc*this.fpx;out[2]=zc;return out},
+  ray(X,Y){const xc=(X-W*CX)/this.fpx,yc=-(Y-H*CY)/this.fpx,r=this.r,u=this.u,f=this.f;
+    const d=[r[0]*xc+u[0]*yc+f[0],u[1]*yc+f[1],r[2]*xc+u[2]*yc+f[2]],l=Math.hypot(...d);return [d[0]/l,d[1]/l,d[2]/l]}};
+function driftNet(N,t){const {base,amp,ph,pos}=N,ts=t/1000;
+  for(let i=0;i<N.count;i++)for(let a=0;a<3;a++){const j=i*3+a;pos[j]=base[j]+amp[j]*Math.sin(ts*(.18+.07*a)+ph[j])}}
+function projectNet(N,cx,cy,Rv,fade){const {pos,sx,sy,sa,sd}=N,o=[0,0,0];
+  for(let i=0;i<N.count;i++){const j=i*3;CAM.toScreen(pos[j],pos[j+1],pos[j+2],o);const w=o[2],X=o[0],Y=o[1];
+    if(w<.35){sa[i]=0;continue}
+    sx[i]=X;sy[i]=Y;sd[i]=w;sa[i]=clamp(1-(w-6)/58,.18,1)*sstep(clamp((w-.6)/1.8))*fade}}
+const ptr={x:0,y:0,on:false};
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=e.pointerType!=='touch'},{passive:true});
+document.addEventListener('pointerleave',()=>{ptr.on=false});
+/* the web, drawn as solid discs and thick lines ; lines and discs are
+   grouped into brightness and width bands so each band is one draw call. Links use 32 brightness steps and
+   9 widths 0.2 px apart, fine enough that shading by distance reads as continuous */
+const LA=32,LW=9; // link brightness steps, link width steps (1.2 to 2.8 px)
+const _LB=Array.from({length:LA*LW},()=>[]),_DB=Array.from({length:8},()=>[]);
+const discR=(N,i)=>clamp(N.size[i]*26/N.sd[i],1.2,Math.max(1.2,ST.network.largestNode)); // never as big as your node
+function drawWeb(N,uPx,mul){
+  const {sx,sy,sa,sd,kind,pos,bri}=N,D3=N.D3,D2=D3*D3;let links=0;
+  for(const b of _LB)b.length=0;for(const b of _DB)b.length=0;
+  const vis=[];for(let i=0;i<N.count;i++)if(sa[i]>=.02)vis.push(i);
+  for(let a=0;a<vis.length;a++){const i=vis[a],xi=pos[i*3],yi=pos[i*3+1],zi=pos[i*3+2],ki=kind[i],ai=sa[i]*bri[i];
+    for(let q=a+1;q<vis.length;q++){const j=vis[q];if(ki===1&&kind[j]===1)continue; // channels and tools stay disconnected
+      const ex=xi-pos[j*3],ey=yi-pos[j*3+1],ez=zi-pos[j*3+2],d2=ex*ex+ey*ey+ez*ez;if(d2>D2)continue;
+      const al=WEB.linkA*(1-sstep(clamp((Math.sqrt(d2)-D3*.65)/(D3*.35))))*Math.min(ai,sa[j]*bri[j])*mul;if(al<.02)continue; // fades out as nodes drift apart
+      const wv=clamp(clamp(WEB.lineW*18/Math.min(sd[i],sd[j]),1,3.2)-1.5,0,2); // nearer = thicker; same 1.2-2.8 px range and average as the old 3 widths
+      const wb=Math.round(wv*(LW-1)/2),ab=Math.min(LA-1,Math.floor(al/WEB.linkA*LA));
+      _LB[ab*LW+wb].push(i,j);links++}}
+  fctx.lineCap='round';
+  for(let ab=0;ab<LA;ab++)for(let wb=0;wb<LW;wb++){const L=_LB[ab*LW+wb];if(!L.length)continue;fctx.lineWidth=ST.network.thinnestLink+wb*(ST.network.thickestLink-ST.network.thinnestLink)/(LW-1);fctx.strokeStyle=rgba(ST.network.linkColour,(ab+.5)/LA*WEB.linkA);fctx.beginPath();
+    for(let q=0;q<L.length;q+=2){fctx.moveTo(sx[L[q]],sy[L[q]]);fctx.lineTo(sx[L[q+1]],sy[L[q+1]])}fctx.stroke()}
+  for(const i of vis){if(N.glow[i])continue;const al=Math.min(1,(.35+.65*bri[i])*sa[i]*mul*1.1);_DB[Math.min(7,Math.floor(al*8))].push(i)}
+  for(let b=0;b<8;b++){const D=_DB[b];if(!D.length)continue;fctx.fillStyle=rgba(WEB.node,(b+.5)/8);fctx.beginPath();
+    for(const i of D){const r=discR(N,i);fctx.moveTo(sx[i]+r,sy[i]);fctx.arc(sx[i],sy[i],r,0,6.283)}fctx.fill()}
+  for(const i of vis){if(!N.glow[i])continue;const G=GLOWS[0]; // exactly your node's size and brightness at rest
+    fctx.globalAlpha=Math.min(1,mul*sstep(clamp((sd[i]-.6)/1.8)));fctx.drawImage(G.c,sx[i]-G.px/2,sy[i]-G.px/2,G.px,G.px)} // exact position: snapping to whole pixels made slow drift stop-go // looks like your node
+  fctx.globalAlpha=1;
+  if(ptr.on&&mul>.02){const G=WEB.grab;fctx.lineWidth=1.2;
+    for(const i of vis){const d=Math.hypot(sx[i]-ptr.x,sy[i]-ptr.y);if(d<G){fctx.strokeStyle=rgba(ST.network.linkColour,WEB.grabA*(1-d/G)*sa[i]*mul);fctx.beginPath();fctx.moveTo(sx[i],sy[i]);fctx.lineTo(ptr.x,ptr.y);fctx.stroke()}}}
+  window.__segs=links;
+}
+let pushed=0;
+addEventListener('click',e=>{if(!NET||!webLive||pushed>=WEB.maxPush||e.target.closest('a,button,nav,.profile,input,.aw'))return;
+  const N=NET,dir=CAM.ray(e.clientX,e.clientY),d=Math.hypot(CAM.ex,CAM.ey,CAM.ez)*(.85+rnd()*.25),i=N.count; // one node per click or tap, up to 20
+  N.add(i,0,false,[CAM.ex+dir[0]*d,CAM.ey+dir[1]*d,CAM.ez+dir[2]*d]);N.count++;pushed++;
+  track('web_click','added node '+pushed+' of '+WEB.maxPush)});
+let webLive=false,lastT=0;
+NET=buildNet();window.__NET=NET;
+const NODE_R=.5,LENS=.86;
+let spd=0,lastP=0,lastMs=0,zoomState=null;
+seed=55;const RAYS=Array.from({length:90},()=>({a:rnd()*6.283,o:rnd(),w:.5+rnd()}));
+const fit2=()=>{FR.width=W*DPR;FR.height=H*DPR;fctx.setTransform(DPR,0,0,DPR,0,0);};
+addEventListener('resize',fit2);fit2();
+function drawStage02Into(c2,t){const sv=ctx;ctx=c2;SCENES[1](PAL[1],.2,t,1,null);ctx=sv}
+/* stage 02's backdrop, scaled about the node centre; at scale 1 it is exactly backdrop(PAL[1]) */
+function backdropScaled(c2,c,sc){const g=c2.createRadialGradient(W*CX,H*CY,0,W*CX,H*CY,Math.max(W,H)*.85*sc);g.addColorStop(0,c.bg);g.addColorStop(.62,c.sa);g.addColorStop(1,c.sb);c2.fillStyle=g;c2.fillRect(0,0,W,H)}
+/* draws stage 01 + the fall for local progress p; returns how far the lens has opened (1 = full screen) */
+/* Stage 01 timeline (local progress p of the 2.4-screen pin):
+   0-.22 point brightens · .28-.74 slow sideways swing around your node · .72-.88 fall, the node grows
+   as a soft pale glow until the screen is pale · .86-1 stage 02's colours come up out of it. */
+const TINT=hexRGB(ST.network.zoomWarmColour),WA=.7; // warm tint, at most 70% // the softer white: a pale tint that never reaches full opacity
+let AW=0,AE=0,MENU=null;const _menuEl=document.getElementById('menu');const _mr=()=>{MENU=_menuEl.getBoundingClientRect()};addEventListener('resize',_mr);requestAnimationFrame(_mr); // how white the screen is; how far stage 02 has emerged
+function arrival(p,t,dt){
+  const ms=performance.now(),v=Math.abs(p-lastP)/Math.max((ms-lastMs)/1000,.001);lastP=p;lastMs=ms;
+  spd=spd+(Math.min(1,v*3)-spd)*.12;   // smoothed scroll speed
+  const ph=W<700;
+  const sc=p*TL.span; // screens scrolled into stage 01
+  const bright=ease(clamp(sc/TL.bright)), reveal=sstep(clamp((sc-TL.swing0)/TL.reveal)), sw=sstep(clamp((sc-TL.swing0)/TL.swingLen)),
+        f=clamp((sc-TL.fall0)/TL.fallLen), kf=sstep(f), em=clamp((sc-TL.em0)/TL.emLen);
+  const cx=W*CX,cy=H*CY,Rfull=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,H-cy),Math.hypot(W-cx,H-cy));
+  if(NET&&p>=1){AW=0;AE=1;window.__sig={p,k:1,dist:0,dEnd:0,Rl:1e9,Rfull,spd,open:1,full:true};return 1} // stage 02 has fully emerged: caller draws it directly
+  if(NET&&em>0){ // stage 02 comes up out of the white: stage 02 on the main layer (as after the fall), white on top, centre clearing first
+    AW=1;AE=sstep(em);fctx.clearRect(0,0,W,H);frontDirty=true;
+    const ac=1-sstep(clamp(em/.7)),ae=1-sstep(clamp((em-.3)/.7));
+    // the tint is see-through, so stage 01's colour underneath hands over to stage 02's at the same pace
+    fctx.globalAlpha=1-AE;const sv=ctx;ctx=fctx;backdrop(PAL[0]);ctx=sv;fctx.globalAlpha=1;
+    const ov=fctx.createRadialGradient(cx,cy,0,cx,cy,Rfull);ov.addColorStop(0,`rgba(${TINT},${ac*WA})`);ov.addColorStop(1,`rgba(${TINT},${ae*WA})`);fctx.fillStyle=ov;fctx.fillRect(0,0,W,H);
+    window.__sig={p,k:1,dist:0,dEnd:0,Rl:1e9,Rfull,spd,open:em,full:false,white:1};return {stage02OnMain:true,ae:AE}}
+  const bk=W+'x'+H+PAL[0].bg;if(!NET||mainKey!==bk){backdrop(PAL[0]);mainKey=bk}
+  fctx.clearRect(0,0,W,H);frontDirty=true;
+  if(!NET){SCENES[0](PAL[0],p,t,1);AW=0;AE=0;return 0}
+  const fov=50+(reduce||!SW.zoomPulse?0:14*spd*Math.sin(Math.PI*kf));
+  const uPx=H/(2*Math.tan(fov*Math.PI/360));
+  const far=ph?34:28, near0=ph?11:9;                          // closes in steadily through the orbit
+  const swl=clamp((sc-TL.swing0)/TL.swingLen),d1=far*Math.pow(near0/far,swl),Rpx0=NODE_R*uPx/d1; // log scale: constant apparent zoom speed, then the sudden fall
+  const dWhite=NODE_R*uPx/(1.05*Rfull+Rpx0);                 // distance at which the node's white fills the screen
+  // the zoom into your node, in log distance: it starts at exactly the orbit's zoom speed and accelerates smoothly
+  const L0=Math.log(d1),L1=Math.log(dWhite),m0=-Math.log(far/near0)/TL.swingLen*TL.fallLen,dist=Math.exp(L0+m0*f+(L1-L0-m0)*f*f);
+  const tilt=.13+.08*Math.sin(Math.PI*sw)+.21*kf, yaw=reduce||!SW.cameraOrbit?0:-TL.yaw*sw; // a gentle rise and fall while orbiting
+  CAM.set(Math.sin(yaw)*Math.cos(tilt)*dist,Math.sin(tilt)*dist,Math.cos(yaw)*Math.cos(tilt)*dist,fov);
+  const Rv=Math.max(W,H)*(W<700?.8:.62),netFade=1-clamp((kf-.45)/.45);
+  lastT=t;if(!FREEZE||!NET.drifted){const _d=performance.now();driftNet(NET,t);NET.drifted=true;lastCam='';if(PERF){window.__pt=window.__pt||{};window.__pt.drift=(window.__pt.drift||0)+performance.now()-_d}}
+  const netOn=netFade>.01;
+  const col=PAL[0].text,Rpx=NODE_R*uPx/dist;
+  // the web: links found on screen, fading with distance; they break as you swing round and fall in
+  webLive=netFade>.05&&kf<.3;
+  if(netOn){const _a=performance.now();projectNet(NET,cx,cy,Rv,netFade);const _b=performance.now();drawWeb(NET,uPx,1);if(PERF){window.__pt=window.__pt||{};window.__pt.project=(window.__pt.project||0)+_b-_a;window.__pt.web=(window.__pt.web||0)+performance.now()-_b}
+    let vis=0,strong=0;for(let i=0;i<NET.count;i++){if(NET.sa[i]>.02)vis++;if(NET.sa[i]>.3)strong++}window.__web={nodes:NET.count,onScreen:vis,clearlyVisible:strong}}
+  // labels: the real channels and tools, never linked to each other
+  const la=reveal*(1-clamp(kf/.3));
+  const HUDR=[_menuEl.getBoundingClientRect(),document.getElementById('readouts').getBoundingClientRect()];
+  const COPY=[[document.getElementById('l1').getBoundingClientRect(),+(document.getElementById('l1').style.opacity||1)],[document.querySelector('#s01 .line2').getBoundingClientRect(),copyL2]];
+  if(la>.01){fctx.font=`500 ${ST.labelSizes.networkLabels}px ${C.type.interface}`;const lcol=ST.textColours.networkLabels||col;fctx.textBaseline='middle';
+    const placed=[];const order=NET.named.filter(nd=>NET.sa[nd.i]>=.02).sort((a,b)=>NET.sd[a.i]-NET.sd[b.i]); // nearest first; skip a label that would overlap one already drawn
+    for(const nd of order){const x=NET.sx[nd.i],y=NET.sy[nd.i];if(x<-80||x>W||y<0||y>H)continue;
+      const r=discR(NET,nd.i),lbl=nd.n.toUpperCase(),tw=fctx.measureText(lbl).width,lx=x+r+6;
+      let cover=1;for(const [rc,op] of COPY)if(op>.02&&lx<rc.right+8&&lx+tw>rc.left-8&&y>rc.top-10&&y<rc.bottom+10)cover=Math.min(cover,1-.92*op); // only labels that touch the copy dim
+      for(const rc of HUDR)if(lx<rc.right+8&&lx+tw>rc.left-8&&y>rc.top-12&&y<rc.bottom+12)cover*=.1; // keep clear of the stage menu and readouts
+const box=[lx-3,y-8,lx+tw+3,y+8];if(placed.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1]))continue;placed.push(box);
+      fctx.fillStyle=rgba(lcol,.85*la*cover);fctx.fillText(lbl,lx,y)}}
+  // speed streaks, only while moving fast
+  if(!reduce&&SW.speedStreaks&&kf>.02&&kf<.9&&spd>.04){fctx.lineWidth=1;for(const r of RAYS){const r0=Rpx*1.6+((r.o+t*.00025*(1+5*spd))%1)*Rfull,len=spd*Rfull*.22*r.w;
+      fctx.strokeStyle=rgba(ST.network.speedStreaks,.6*spd*Math.sin(Math.PI*kf));fctx.beginPath();fctx.moveTo(cx+Math.cos(r.a)*r0,cy+Math.sin(r.a)*r0);fctx.lineTo(cx+Math.cos(r.a)*(r0+len),cy+Math.sin(r.a)*(r0+len));fctx.stroke()}}
+  // your node: a bright point, then a soft white glow with no edge that grows until the screen is white
+  const R0=(5+bright*Math.min(W,H)*.05)*(1+.05*Math.sin(t*.003));
+  const gg=fctx.createRadialGradient(cx,cy,0,cx,cy,R0*6);gg.addColorStop(0,rgba(col,.25+.6*bright));gg.addColorStop(.2,rgba(col,.12+.25*bright));gg.addColorStop(1,rgba(col,0));
+  if(Rpx-Rpx0<R0*6){fctx.fillStyle=gg;fctx.beginPath();fctx.arc(cx,cy,R0*6,0,6.283);fctx.fill()}
+  const core=Math.max(3.2,R0*.5)+Math.max(0,Rpx-Rpx0), halo=core*1.9; // grows from a point by the distance fallen
+  const grow=clamp((Rpx-Rpx0)/12); // before the fall it is just your bright point; the pale glow grows in as you fall
+  const tc=mix(ST.network.yourNodeColour,ST.network.zoomWarmColour,grow),[tr,tg,tb]=hex2(tc),TC=`${tr},${tg},${tb}`; // white point at rest, warming as it grows
+  const wg=fctx.createRadialGradient(cx,cy,0,cx,cy,halo);wg.addColorStop(0,`rgba(${TC},${WA*grow+(1-grow)})`);wg.addColorStop(core/halo,`rgba(${TC},${WA*grow+.97*(1-grow)})`);wg.addColorStop(.8,`rgba(${TC},${.3*WA})`);wg.addColorStop(1,`rgba(${TC},0)`);
+  fctx.fillStyle=wg;if(halo>=Rfull)fctx.fillRect(0,0,W,H);else{fctx.beginPath();fctx.arc(cx,cy,halo,0,6.283);fctx.fill()}
+  AW=clamp((core-Rfull*.35)/(Rfull*.7));
+  AE=0;
+  const ro=document.getElementById('ro4');if(ro)ro.textContent=`YOUR NODE · ${SOURCE_NODE.toUpperCase()} · DISTANCE ${Math.max(0,dist-dWhite).toFixed(1)}`;
+  window.__sig={p,k:kf,dist,dEnd:dWhite,Rl:Rpx,Rfull,spd,open:em,full:false,white:AW};
+  return AE;
+}
+
+let perfT=[],lastFrameMs=0;var copyVis=1,copyL2=0;const _sv=new Map();
+const setOnce=(el,prop,val)=>{const k=el.id+prop;if(_sv.get(k)!==val){_sv.set(k,val);if(prop.startsWith('--'))el.style.setProperty(prop,val);else el.style[prop]=val}};
+function frame(ms){
+  if(PERF&&lastFrameMs){perfT.push(ms-lastFrameMs);if(perfT.length>240)perfT.shift();if(perfT.length%20===0){const s2=[...perfT].sort((a,b)=>a-b);const el=document.getElementById('perf');el.hidden=false;el.textContent=`fps ${(1000/(s2.reduce((a,b)=>a+b,0)/s2.length)).toFixed(0)}  p95 ${s2[Math.floor(s2.length*.95)].toFixed(1)}ms  worst ${s2[s2.length-1].toFixed(1)}ms`}}
+  lastFrameMs=ms;
+  const t=(FREEZE?10000:ms)*PACE,y=scrollY,vh=innerHeight;
+  let i=0;for(let k=0;k<SECS.length;k++)if(y>=SECS[k].top-1)i=k;
+  const S=SECS[i],span=Math.max(1,S.h-vh),local=clamp((y-S.top)/span);
+  const stub=S.el.classList.contains('stub');const p=stub?clamp((y-S.top+vh)/(S.h+vh*.2)):local;
+  setOnce(S.el,'--p',local.toFixed(3));
+  const N=SECS[i+1];let m=0;
+  // 01 → 02 is the fall (no crossfade); later stages still blend as the next section rises
+  if(N&&N.scene!==S.scene&&!(S.id==='s01'&&NET))m=ease(clamp((y+vh-N.top)/(vh*.9)));
+  let pal=N?mixPal(PAL[S.stage],PAL[N.stage],m):PAL[S.stage];
+  let lens=0,s2main=false,st=m>.5&&N?N.stage:S.stage;
+  const inArrival=S.id==='s01';
+  if(inArrival){
+    lens=arrival(local,t);if(lens&&typeof lens==='object'){s2main=true;lens=lens.ae}
+    if(NET){if(AE>0)pal=mixPal(PAL[0],PAL[1],AE);if(AE>.9)st=1;
+      const ink=clamp((AW-.5)*4)*(1-clamp((AE-.35)*4));if(ink>0)pal={...pal,text:mix(pal.text,'#125740',ink),accent:mix(pal.accent,'#125740',ink)}} // header turns ink while the screen is light
+    // copy: line 1 leaves as the fall starts, line 2 arrives then leaves
+    const scr=local*TL.span;setAw(scr<.9?0:scr<1.4?1:scr<1.9?2:3);const _s=scr,o1=1-sstep(clamp((scr-TL.copy.o1[0])/TL.copy.o1[1])),o2=sstep(clamp((scr-TL.copy.o2in[0])/TL.copy.o2in[1]))*(1-sstep(clamp((scr-TL.copy.o2out[0])/TL.copy.o2out[1])));copyVis=Math.max(o1,o2);
+    const l1=document.getElementById('l1');setOnce(l1,'opacity',o1.toFixed(3));setOnce(l1,'filter',o1>.999?'none':`blur(${((1-o1)*MO.fadeBlur).toFixed(2)}px)`);
+    setOnce(S.el,'--l2',o2.toFixed(3));copyL2=o2;
+  }
+  const directStage02=inArrival&&NET&&(lens>=1||s2main);
+  if((!inArrival||(directStage02&&!s2main))&&frontDirty){fctx.clearRect(0,0,W,H);frontDirty=false}
+  const RT=document.documentElement;RT.id=RT.id||'root';setOnce(RT,'--text',pal.text);setOnce(RT,'--accent',pal.accent);setOnce(RT,'background',pal.sb);
+  let pIn=p,extra=null;
+  if(S.id==='s02a'){const st=local<.18?0:local<.42?1:local<.68?2:3;setCap(st);pIn=NET?.2+.8*local:local}
+  if(S.id==='s02a'&&false){if(SW.wordByWord)wordSpans.forEach((w,k)=>w.style.opacity=(.16+.84*clamp(local*(100/MO.paragraph.allLitAt)*wordSpans.length-k)).toFixed(3));pIn=NET?.2+.8*local:local}
+  if(S.id==='s05'){const st=local<.18?0:local<.42?1:local<.68?2:3;setRet(st);pIn=local}
+  if(S.id==='s04'){const st=local<.2?0:local<.45?1:local<.72?2:3;setIns(st);pIn=.15+.85*st/3}
+  if(S.id==='s03'){const st=local<.14?0:local<.34?1:local<.56?2:local<.78?3:4;setIdn(st);pIn=.12+.88*st/4}
+  if(S.id==='s02b'){pIn=1;const idx=Math.min(NP-1,Math.floor(local*NP));extra={proj:idx};
+    if(idx!==reelIdx){reelIdx=idx;cardEls.forEach((c,k)=>{c.classList.toggle('on',k===idx);c.setAttribute('aria-hidden',k!==idx);c.inert=k!==idx});
+      document.getElementById('counter').textContent=`${C.interface.selectedWork} · ${pad2(idx+1)} / ${pad2(NP)}`;
+      if(!opened.has(idx)){opened.add(idx);track('case_view','project '+(idx+1)+(opened.size===1?' · first case_open':''))}}}
+  if(S.id!=='s02b'&&reelIdx!==-1&&(y<SECS[2].top-vh*.5||y>SECS[2].top+SECS[2].h-vh*.5)){cardEls.forEach(c=>{c.classList.remove('on');c.setAttribute('aria-hidden','true');c.inert=true});reelIdx=-1}
+  if(directStage02){backdrop(PAL[1]);SCENES[1](PAL[1],.2,t,1,null);mainKey=null}
+  else if(!inArrival||!NET){mainKey=null;
+    backdrop(pal);
+    if(S.id!=='s04')SCENES[S.scene](pal,pIn,t,1-m,extra); // the chart needs a clear ground
+    if(m>0){const nIn=N.id==='s02a'?(NET?.2:0):(N.el.classList.contains('stub')?clamp((y-N.top+vh)/(N.h+vh*.2)):0);SCENES[N.scene](pal,nIn,t,m,null)}
+  }
+  if(st!==curStage){curStage=st;lifeStage=st;renderEvents();if(!visited.has(st)){visited.add(st);track('stage_view','0'+(st+1)+' '+NAMES[st].toLowerCase())}
+    menuBtns.forEach((b,k)=>{b.classList.toggle('on',k===st);b.classList.toggle('seen',visited.has(k));b.setAttribute('aria-current',k===st?'step':'false')});
+    document.getElementById('progress').textContent=`STAGE ${st+1} OF 5 · ${visited.size}/5 VISITED`;
+    if(AC&&soundOn)oscs.forEach((o,k)=>o.frequency.setTargetAtTime(BASE[st]*[1,1.5,2.004][k],AC.currentTime,.6))}
+  requestAnimationFrame(frame);
+}
+renderEvents();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
